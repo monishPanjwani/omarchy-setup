@@ -1,0 +1,99 @@
+[
+  {
+    "name": "NodeJs",
+    "settings": {
+      "editor.formatOnSave": true,
+      "code-runner.runInTerminal": true,
+      "terminal.integrated.focusAfterRun": "terminal",
+      "explorer.confirmDragAndDrop": false,
+      "editor.minimap.enabled": false,
+      "window.restoreWindows": "none",
+      "editor.fontFamily": "Maple Mono NF, Consolas, 'Courier New', monospace",
+      "redhat.telemetry.enabled": false,
+      "editor.fontLigatures": true,
+      "window.newWindowProfile": "Default",
+      "explorer.confirmDelete": false,
+      "editor.tabSize": 2,
+      "window.openFoldersInNewWindow": "on",
+      "workbench.iconTheme": "material-icon-theme",
+      "workbench.colorTheme": "Ayu Dark"
+    },
+    "extensions": [
+      "christian-kohler.npm-intellisense",
+      "dsznajder.es7-react-js-snippets",
+      "esbenp.prettier-vscode",
+      "expo.vscode-expo-tools",
+      "jetbrains.intellij-server",
+      "keyring.lua",
+      "mhutchie.git-graph",
+      "mongodb.mongodb-vscode",
+      "ms-vscode-remote.remote-wsl",
+      "ms-vsliveshare.vsliveshare",
+      "mtxr.sqltools",
+      "oderwat.indent-rainbow",
+      "openai.chatgpt",
+      "pkief.material-icon-theme",
+      "redhat.vscode-yaml",
+      "rodrigovallades.es7-react-js-snippets",
+      "teabyii.ayu",
+      "typescriptteam.native-preview"
+    ]
+  },
+  {
+    "name": "FrontEnd",
+    "settings": {
+      "terminal.integrated.enableImages": true,
+      "workbench.colorTheme": "Ayu Dark",
+      "workbench.iconTheme": "material-icon-theme",
+      "update.mode": "none",
+      "window.openFoldersInNewWindow": "off",
+      "window.restoreWindows": "none",
+      "window.newWindowProfile": "NodeJs",
+      "redhat.telemetry.enabled": false,
+      "intellij.region": "apac",
+      "intellij.dataSharing": "none"
+    },
+    "extensions": [
+      "bradlc.vscode-tailwindcss",
+      "dsznajder.es7-react-js-snippets",
+      "eamodio.gitlens",
+      "ecmel.vscode-html-css",
+      "esbenp.prettier-vscode",
+      "mhutchie.git-graph",
+      "ms-azuretools.vscode-containers",
+      "ms-azuretools.vscode-docker",
+      "ms-vsliveshare.vsliveshare",
+      "pkief.material-icon-theme",
+      "ritwickdey.liveserver",
+      "teabyii.ayu",
+      "wscats.html-snippets",
+      "zignd.html-css-class-completion"
+    ]
+  },
+  {
+    "name": "Python",
+    "settings": {
+      "workbench.colorTheme": "Ayu Dark",
+      "workbench.iconTheme": "material-icon-theme",
+      "editor.formatOnSave": true
+    },
+    "extensions": [
+      "charliermarsh.ruff",
+      "ms-azuretools.vscode-docker",
+      "ms-python.debugpy",
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-python.vscode-python-envs",
+      "ms-toolsai.jupyter",
+      "ms-toolsai.jupyter-keymap",
+      "ms-toolsai.jupyter-renderers",
+      "ms-toolsai.vscode-jupyter-cell-tags",
+      "ms-toolsai.vscode-jupyter-slideshow",
+      "njpwerner.autodocstring",
+      "oderwat.indent-rainbow",
+      "pkief.material-icon-theme",
+      "tamasfe.even-better-toml",
+      "teabyii.ayu"
+    ]
+  }
+]

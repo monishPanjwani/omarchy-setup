@@ -1,0 +1,12 @@
+{
+  "terminal.integrated.enableImages": true,
+  "workbench.colorTheme": "Ayu Dark",
+  "workbench.iconTheme": "material-icon-theme",
+  "update.mode": "none",
+  "window.openFoldersInNewWindow": "off",
+  "window.restoreWindows": "none",
+  "window.newWindowProfile": "NodeJs",
+  "redhat.telemetry.enabled": false,
+  "intellij.region": "apac",
+  "intellij.dataSharing": "none"
+}

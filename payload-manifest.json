@@ -1,0 +1,770 @@
+{
+  "audio/Model.js": {
+    "bytes": 10880,
+    "sha256": "cac32aa2c2a2449223f64bfd935be360b4f61eb8112d4f62dc21270447eaee1b"
+  },
+  "audio/Panel.qml": {
+    "bytes": 48537,
+    "sha256": "eb20683bf931b164477d500488e34169b183b1f5476a5a129ae0d1e8c90459e4"
+  },
+  "audio/manifest.json": {
+    "bytes": 493,
+    "sha256": "916f118d148c5fe32319c918bccb6778a7bbafcf5ab8b7a91d23214549834b25"
+  },
+  "bindings.lua": {
+    "bytes": 3820,
+    "sha256": "614022954081b8bc0d777e6d2d690903b0145ae1efe1961e59f8ce13d73481bb"
+  },
+  "editor-settings.json": {
+    "bytes": 373,
+    "sha256": "1aeeadb64b10e56d25611b4a0d84163cc91f43c750963de8204ba8831836e738"
+  },
+  "hardware/etc/NetworkManager/conf.d/20-omarchy-dns.conf": {
+    "bytes": 192,
+    "sha256": "fad36b7af6a92c9e9d3915e67a8137ffa73600a9f0f3d0115cb37b32360c455d"
+  },
+  "hardware/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf": {
+    "bytes": 32,
+    "sha256": "9382eae12d1827043efdc6a11f42bd9ccedb99eabc6b0447a7daac87d953faee"
+  },
+  "hardware/etc/iwd/main.conf": {
+    "bytes": 74,
+    "sha256": "c2401629009b0a5dc63075395f167fae4005f039b263edbc6ca6513300a1cdff"
+  },
+  "hardware/etc/limine-entry-tool.d/99-asus-tuf-fix.conf": {
+    "bytes": 80,
+    "sha256": "efdc01e7282f95873f5431a27241a9abd47b23e86762d155495d1760794dc7a4"
+  },
+  "hardware/etc/modprobe.d/mt7921e.conf": {
+    "bytes": 31,
+    "sha256": "7e42041ef94784dd91823f5f4f0675583863c92735327b61c87af4fe0d478a14"
+  },
+  "hardware/etc/modprobe.d/supergfxd.conf": {
+    "bytes": 171,
+    "sha256": "ca6351f5103b626b76d0c4171c6f89ac86beaa3da4bd7691cbcf21d63a692324"
+  },
+  "hardware/etc/supergfxd.conf": {
+    "bytes": 172,
+    "sha256": "f6389a6c751e98443ac4d0d5ea2e2994e2738bd1c0b3e32371bb81a0d94590a9"
+  },
+  "hardware/etc/systemd/resolved.conf": {
+    "bytes": 288,
+    "sha256": "8cd760c883f1785c03926a9b7b909cfdc4e3e7875764f76418f7a4a85fd80dc6"
+  },
+  "hardware/etc/systemd/system/supergfxd.service.d/delay-start.conf": {
+    "bytes": 296,
+    "sha256": "29e4646cf5dcbeacd12eb82e8beac3a9aa61a44ec43c3c91be9e1f3005065c61"
+  },
+  "hardware/etc/udev/rules.d/50-mt7921-pm.rules": {
+    "bytes": 82,
+    "sha256": "1a0c185c65c4ae7232687724e9106f34062221a0da8c967dcf9961906b622c62"
+  },
+  "input.lua": {
+    "bytes": 2290,
+    "sha256": "9ad222cb8170dcb0971472e79647e2b754a512a43f388b7f543c2d7812d132f7"
+  },
+  "maintenance/.gitignore": {
+    "bytes": 61,
+    "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
+  },
+  "maintenance/README.md": {
+    "bytes": 5349,
+    "sha256": "56a2d47da74c6ae0331ed2b402d348db4161d5f8c647017388ad71aa54c21ffd"
+  },
+  "maintenance/SETUP.md": {
+    "bytes": 9101,
+    "sha256": "e1c8e9c0e0a77234bd88601a10ad7f572ef686d2d28deb0adaf55c288928f025"
+  },
+  "maintenance/build.py": {
+    "bytes": 9627,
+    "sha256": "31bb8816ebb786165836d76fd8dd74718618e964aff1ad499a8b3a168e55cc6d"
+  },
+  "maintenance/installer.py": {
+    "bytes": 31274,
+    "sha256": "b7f892f41cf980f2ddc85ba0a17e76ab8769f13dd3d85f54f14bd47fe9b631c9"
+  },
+  "maintenance/nvidia-migration.sh": {
+    "bytes": 4250,
+    "sha256": "517cd22a5cac3a7767611f516c835b1afab847654ed1c58a4b14a8962bb2f7e0"
+  },
+  "maintenance/nvidia-supported.json": {
+    "bytes": 22953,
+    "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
+  },
+  "maintenance/test_installer.py": {
+    "bytes": 17714,
+    "sha256": "5cdea51c6a84c2c2cfbc80d96298185ed439788e7522b8a39435ec4c21071568"
+  },
+  "nvidia-migration.sh": {
+    "bytes": 4250,
+    "sha256": "517cd22a5cac3a7767611f516c835b1afab847654ed1c58a4b14a8962bb2f7e0"
+  },
+  "nvidia-supported.json": {
+    "bytes": 22953,
+    "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
+  },
+  "osd/Osd.qml": {
+    "bytes": 7720,
+    "sha256": "7ae5b2a17a3da502fb51d09a6113e77efbf3216d61d722969d9dd81367afb676"
+  },
+  "osd/OsdModel.js": {
+    "bytes": 3167,
+    "sha256": "7215e9381b19e7c5a87ec4e5a07a6667b47ab4883c44f72c57b72cd859588cb3"
+  },
+  "osd/manifest.json": {
+    "bytes": 326,
+    "sha256": "c9502a44755aff2e5faec4f8358e34fe3ac393e46ffa2d37ef5731769fe42618"
+  },
+  "outpost/.gitignore": {
+    "bytes": 1149,
+    "sha256": "5823d88a496465ec6639a240856a35840d65d6f386f0d2a02540acf9550f30ba"
+  },
+  "outpost/LICENSE": {
+    "bytes": 1069,
+    "sha256": "39acc428a0179820f1d3cf96998f5a1b7c001ff723e20655aa0fcb45c6e06390"
+  },
+  "outpost/README.md": {
+    "bytes": 10631,
+    "sha256": "70fd506aea795e974567130ef983648232c399008b3482acaf8afb789c0e57ce"
+  },
+  "outpost/about.txt": {
+    "bytes": 1048,
+    "sha256": "f9da29abb483d112ea4f257229d96d989d9215178b9e2fde026169b5eb05eca1"
+  },
+  "outpost/backgrounds/01-forest.webp": {
+    "bytes": 1033324,
+    "sha256": "9fb480a4a51b8c24ee8a07d166000559b806d842a7a8eded101ec66948a76fce"
+  },
+  "outpost/backgrounds/02-desert.webp": {
+    "bytes": 870180,
+    "sha256": "eba76242b3c58ef16ab11bd8a211ffd60b13f267591e89a439e92c0a25782f66"
+  },
+  "outpost/backgrounds/03-mediterranean.webp": {
+    "bytes": 889930,
+    "sha256": "92e0418bccf1165ce045ac6cca956cfda5715d05114f74adab07d6f8acb87758"
+  },
+  "outpost/backgrounds/04-tundra.webp": {
+    "bytes": 932878,
+    "sha256": "ef9d03f1d38d0cfc8edd4540147cfa66fa3d73692212eb21664e74412c76f57e"
+  },
+  "outpost/backgrounds/05-swamp.webp": {
+    "bytes": 732586,
+    "sha256": "bc39d72979f49d042784a228b5a1b27c7dbbd582058bfaca1516ac7aecbaba22"
+  },
+  "outpost/backgrounds/06-volcanic.webp": {
+    "bytes": 1197846,
+    "sha256": "6e28628f8dbc89b9717953d14b29b0901728bbe60d2581adf2d919801cc791ff"
+  },
+  "outpost/backgrounds/07-steppe.webp": {
+    "bytes": 1103444,
+    "sha256": "c2d9cc0f150dd02f537493791839ddee3ff82f87c81f77db12ede135c235ce8a"
+  },
+  "outpost/backgrounds/08-tropical-archipelago.webp": {
+    "bytes": 995796,
+    "sha256": "5e97c06a200719e1d8939e729d44bec633493c0836bed52b19d97b13c6cac5b5"
+  },
+  "outpost/backgrounds/09-alpine.webp": {
+    "bytes": 1206500,
+    "sha256": "c01709a8f694ff6ac7dd5cbdb197ee4446e54985023ab4d525a3b3c466ed9be6"
+  },
+  "outpost/backgrounds/10-rolling-hills.webp": {
+    "bytes": 935896,
+    "sha256": "d61724ff6b5ad8ab069cbd80612f303e3333299cdb07e80ebc82a991a23d26e8"
+  },
+  "outpost/backgrounds/11-water-city.webp": {
+    "bytes": 851390,
+    "sha256": "258baca4388225335f2980759fceea8ab8fb8ef0fc2dc363bfee4669f0544e41"
+  },
+  "outpost/backgrounds/12-overgrown-ruins.webp": {
+    "bytes": 1601160,
+    "sha256": "ce3949aefb447eaaf0d222c14d955fbe889d288d4fed707c7779161ddb593086"
+  },
+  "outpost/backgrounds/13-forest-night.webp": {
+    "bytes": 647112,
+    "sha256": "947484ccee59848a0a1bead796100838533303f69ab9c3216d72da4d2012fe99"
+  },
+  "outpost/backgrounds/14-desert-night.webp": {
+    "bytes": 653434,
+    "sha256": "94aaf94778c347d50e32681301f7c846605a417ca99c6e6a801aad2a93e54f33"
+  },
+  "outpost/backgrounds/15-mediterranean-night.webp": {
+    "bytes": 630688,
+    "sha256": "7ebd57e0b716fb6af1d4702e3c0197de0a51cefb0f00baf7ca0c18d8d7006d57"
+  },
+  "outpost/backgrounds/16-tundra-night.webp": {
+    "bytes": 659410,
+    "sha256": "829147b89dac2235c0951514fc3e05e68c0f39d8fe07cf6b73c7b5c17dca6c45"
+  },
+  "outpost/backgrounds/17-swamp-night.webp": {
+    "bytes": 563656,
+    "sha256": "2eaad815044af3c0a12243377b999342946815d13aee4bec793f26f644aa4f50"
+  },
+  "outpost/backgrounds/18-volcanic-night.webp": {
+    "bytes": 744950,
+    "sha256": "3f43e8113d1914ee1ab6ad14532b276e6d6bfdf8a5ae55c54e636d52cfd59819"
+  },
+  "outpost/backgrounds/19-steppe-night.webp": {
+    "bytes": 573432,
+    "sha256": "bdc7fb3b8f037ed262d4c376814055c7c615ec9ae3c52f3d8f77bd3fd76d9d8e"
+  },
+  "outpost/backgrounds/20-tropical-archipelago-night.webp": {
+    "bytes": 688432,
+    "sha256": "e5dc203b24ecc3c43fe187b306b1544856917acf5abdb8ade31e513313641040"
+  },
+  "outpost/backgrounds/21-alpine-night.webp": {
+    "bytes": 682198,
+    "sha256": "a14aea0ccb0a2f059745d82da7e47c1c16be52aec2325bae2befbe03c3ab4a5b"
+  },
+  "outpost/backgrounds/22-rolling-hills-night.webp": {
+    "bytes": 674364,
+    "sha256": "5e4324190b185ece04b2278c2f9a7be5f46b4394bf80bda219acbcca695c0cf3"
+  },
+  "outpost/backgrounds/23-water-city-night.webp": {
+    "bytes": 571222,
+    "sha256": "766638341ce61f9d2a05d96b326bf54437dff0329f20e435e2233e1645d7bf47"
+  },
+  "outpost/backgrounds/24-overgrown-ruins-night.webp": {
+    "bytes": 1019420,
+    "sha256": "3939d68aec8fe0454d4f15ae51ca3089bf455461ea46c89898ce479400395117"
+  },
+  "outpost/backgrounds/25-forest-dawn.webp": {
+    "bytes": 937144,
+    "sha256": "d3e330592ade1b792b090c5cf12566b755cca6869ab7c76feafb5fdd233dfbb8"
+  },
+  "outpost/backgrounds/26-desert-sunset.webp": {
+    "bytes": 833748,
+    "sha256": "cc4338b0aed3fe89d34adab274bca39ffb55cd85832684221b8e566e9bb7fcef"
+  },
+  "outpost/backgrounds/27-mediterranean-sunset.webp": {
+    "bytes": 914636,
+    "sha256": "38f22417f15d6b771fc844cfc4ef9ab5ec545767b91177ef779507c940d6daef"
+  },
+  "outpost/backgrounds/28-tundra-dawn.webp": {
+    "bytes": 816938,
+    "sha256": "3b5aa2024a7f2697ea67f3f3d6d44463ec81dd4840dafaa689c898d05c0d426a"
+  },
+  "outpost/backgrounds/29-swamp-dawn.webp": {
+    "bytes": 793054,
+    "sha256": "a83e924f75ebdbfbf990f9c44040c77eadb3636f92dfe37ba49888217c781727"
+  },
+  "outpost/backgrounds/30-volcanic-dawn.webp": {
+    "bytes": 1109836,
+    "sha256": "2ad8ee026d8522aee83c87a4aa030a96b2bbf2fa8b5f25ff19ef44faff164695"
+  },
+  "outpost/backgrounds/31-steppe-sunset.webp": {
+    "bytes": 857662,
+    "sha256": "eef2e1fb2bbff4e07b1c329e4952d3dd236addd9a164833c9363fc1e1436141a"
+  },
+  "outpost/backgrounds/32-tropical-archipelago-sunset.webp": {
+    "bytes": 790216,
+    "sha256": "2cc9672579abda8b3c08c55baea06a5ce418adcbe77cd916c42bcfbe9f581f8b"
+  },
+  "outpost/backgrounds/33-alpine-dawn.webp": {
+    "bytes": 875266,
+    "sha256": "29f792d3b1dc8c7ebe1f025400d71236cd2fecc9d165fedebbad07cd8133bedc"
+  },
+  "outpost/backgrounds/34-rolling-hills-sunset.webp": {
+    "bytes": 913100,
+    "sha256": "7665b1b09e3e04186cdc368bc95ab515e5f6d32f079ad7d3838beb9b875a30b3"
+  },
+  "outpost/backgrounds/35-water-city-sunset.webp": {
+    "bytes": 858286,
+    "sha256": "53e8cfd00de301a23ad4d4584a8118195c946f19935befee2afe2628f15cd296"
+  },
+  "outpost/backgrounds/36-overgrown-ruins-dawn.webp": {
+    "bytes": 1270216,
+    "sha256": "b34b7d3c7b2153f2ce75a803f0033edc8d10e54c662e17791da2926b12a63df3"
+  },
+  "outpost/colors.toml": {
+    "bytes": 657,
+    "sha256": "6b8a5a32bde7a5cf353176826f69b77232a75abbdec6dc7ae6b6d93fff46f0c5"
+  },
+  "outpost/docs/backgrounds.json": {
+    "bytes": 46414,
+    "sha256": "fd627c060bda14b5adcaea97659f5f266e4b87e1b10b14e78c4202099fc8b78d"
+  },
+  "outpost/docs/branding/about-preview.svg": {
+    "bytes": 18192,
+    "sha256": "65c7fe2ebc22e9e4aa502f01dc27d9133676042912b695b3a229a874562901df"
+  },
+  "outpost/docs/branding/logo.png": {
+    "bytes": 1444560,
+    "sha256": "4107f7967410ddf8b3cd431c59e5fd9890decaa5c710b4fec7d34d7c355dfc3b"
+  },
+  "outpost/docs/branding/robot-concept-v1.png": {
+    "bytes": 811939,
+    "sha256": "d2851bc28d26356b15666bc9dd7df02877f72601b32b97b4444d49ced7e1e5e0"
+  },
+  "outpost/docs/branding/screensaver-preview.svg": {
+    "bytes": 32136,
+    "sha256": "7a808bfcb837bc928d5279ba7922523ff4ab0e5c68b9c73d7d13d7a753538387"
+  },
+  "outpost/docs/branding/social-preview.jpg": {
+    "bytes": 367666,
+    "sha256": "ba70816079caef464bccc5976507110b35d065e2e91eb330bfc7a4acc4d24b4a"
+  },
+  "outpost/docs/branding/unlock-three-robots-preview.png": {
+    "bytes": 949174,
+    "sha256": "687a49d4f611006892c0d0a90dee1324f0101190722f7e36e341dee25b779a90"
+  },
+  "outpost/docs/palette.svg": {
+    "bytes": 3446,
+    "sha256": "2267808dde5c7dd3952bec719594324ad07bfebc6d06095d5a79c18a145bf91c"
+  },
+  "outpost/docs/previews/01-forest.jpg": {
+    "bytes": 249951,
+    "sha256": "bc837f17c808187ef89168f8b894a825882a2f9f7c598aeef3b8218f84450c70"
+  },
+  "outpost/docs/previews/02-desert.jpg": {
+    "bytes": 221136,
+    "sha256": "d83ea9f416dda4bee2d5e6d21bbd55079e372988938de6d4a12ab42a56d6eca5"
+  },
+  "outpost/docs/previews/03-mediterranean.jpg": {
+    "bytes": 215143,
+    "sha256": "d8ef650eaaa1524daa0738ebb1e1c7fe4e126749ec4b77409fb641bb3238a751"
+  },
+  "outpost/docs/previews/04-tundra.jpg": {
+    "bytes": 234597,
+    "sha256": "f7a5c6edda9992d5d22eeadd39c2db9d42b9eda6889b9e0fa0be73055006d018"
+  },
+  "outpost/docs/previews/05-swamp.jpg": {
+    "bytes": 205002,
+    "sha256": "f5bcbf6404e1cead45120115647af44e35f0e72a8e6b3c0d34d2863be7d0c4f4"
+  },
+  "outpost/docs/previews/06-volcanic.jpg": {
+    "bytes": 276644,
+    "sha256": "598d9ab0769e10d09b0fbd4f99c99a08cc03957db69cf2ef73f5ebaedd7be47c"
+  },
+  "outpost/docs/previews/07-steppe.jpg": {
+    "bytes": 245683,
+    "sha256": "183541b965a244db29e153b9a34920e6dfe4e67e1791d39b7505377abbba8f5e"
+  },
+  "outpost/docs/previews/08-tropical-archipelago.jpg": {
+    "bytes": 246968,
+    "sha256": "712b614c320dc8a34f5ae07f61f292d1c7b912d140af54d42eeb2b064b53f90c"
+  },
+  "outpost/docs/previews/09-alpine.jpg": {
+    "bytes": 275380,
+    "sha256": "83063b21317a34e11fa19678d3940b506e360925642d9942dc38510e80bf3e8e"
+  },
+  "outpost/docs/previews/10-rolling-hills.jpg": {
+    "bytes": 227763,
+    "sha256": "e1e9d54d824767a59a697c8de043d92e44682832b0f319a87b19bc9493748669"
+  },
+  "outpost/docs/previews/11-water-city.jpg": {
+    "bytes": 190357,
+    "sha256": "9d78a0181c6a6fcf42a42dea634de9d443991318940ff0461e216a2e72ae99ec"
+  },
+  "outpost/docs/previews/12-overgrown-ruins.jpg": {
+    "bytes": 291195,
+    "sha256": "ea4cbd3b6ed45b7303722c7a33ec1f3f93371daadf5d4ab167f841e2f03e79ad"
+  },
+  "outpost/docs/previews/13-forest-night.jpg": {
+    "bytes": 163830,
+    "sha256": "7ad0bc0ce0c0d1bcd1da504fc364518ffcdd9ad122e6e342581b27ac2e4449cf"
+  },
+  "outpost/docs/previews/14-desert-night.jpg": {
+    "bytes": 165975,
+    "sha256": "a65102aed99754f8f050b6b7fce8fac0be169152cceafb32251a125aa9331679"
+  },
+  "outpost/docs/previews/15-mediterranean-night.jpg": {
+    "bytes": 156012,
+    "sha256": "8f4ec7d83236866ae1825dc8dac833c557c9ac441271679fd667f710616434e6"
+  },
+  "outpost/docs/previews/16-tundra-night.jpg": {
+    "bytes": 168760,
+    "sha256": "ff5ab1cf63bf871e66d3bf2953c32c909ce37df911fb0735567065b2629c9e30"
+  },
+  "outpost/docs/previews/17-swamp-night.jpg": {
+    "bytes": 147857,
+    "sha256": "a44112e44c9e0b5791b41f26b92f466bb2d2db7a6e4f8fcaa1d48a3d5dcee9ea"
+  },
+  "outpost/docs/previews/18-volcanic-night.jpg": {
+    "bytes": 190189,
+    "sha256": "8c1de94d00896ae8216bd8f4abf51504f28bc988c3a28daed3de0bf545f6f4ff"
+  },
+  "outpost/docs/previews/19-steppe-night.jpg": {
+    "bytes": 145102,
+    "sha256": "1a4c1ca3f6e4d01cc6ad808a93ec7f5feb614a42c108a746bd7576776a79a624"
+  },
+  "outpost/docs/previews/20-tropical-archipelago-night.jpg": {
+    "bytes": 168148,
+    "sha256": "31c88efa95b87a336077f134eedc78a7322ae105297255c47947eb2436fbec6c"
+  },
+  "outpost/docs/previews/21-alpine-night.jpg": {
+    "bytes": 179059,
+    "sha256": "ff86e4d771cff1ddb1e80151f0cf23752d9e47edc91bd939a7d68ddf82b186b3"
+  },
+  "outpost/docs/previews/22-rolling-hills-night.jpg": {
+    "bytes": 172512,
+    "sha256": "bf5e8fcbe0ee9b907d4de3808043db47c4e0ee55d068efe848e75301d1633926"
+  },
+  "outpost/docs/previews/23-water-city-night.jpg": {
+    "bytes": 142306,
+    "sha256": "2e1d9d9d4a81e7f1158b54a27d4ab88e1ae289b6852b62dad1363e1516d45d3d"
+  },
+  "outpost/docs/previews/24-overgrown-ruins-night.jpg": {
+    "bytes": 211413,
+    "sha256": "d2df24bd56d9ce0690e12ce76fb89203e6c8b041493498595eb6dc4afc56d923"
+  },
+  "outpost/docs/previews/25-forest-dawn.jpg": {
+    "bytes": 229728,
+    "sha256": "63785d16aac639766b791041a95225531b8ac875fe319746680162298c5af790"
+  },
+  "outpost/docs/previews/26-desert-sunset.jpg": {
+    "bytes": 198151,
+    "sha256": "d0ac0f71cbffbd2f0285bd6c80fc73c98c41ca7bfa7d113637586afbaae4a02a"
+  },
+  "outpost/docs/previews/27-mediterranean-sunset.jpg": {
+    "bytes": 204002,
+    "sha256": "18d06d0cbfe74a7e24dee595c82b5fc559bb3ae49a1a6b8086c7056ebf653b29"
+  },
+  "outpost/docs/previews/28-tundra-dawn.jpg": {
+    "bytes": 210320,
+    "sha256": "e4b78f14ab5a10e098cc518c76f362afe55232b008205e886a0430d6eff31678"
+  },
+  "outpost/docs/previews/29-swamp-dawn.jpg": {
+    "bytes": 212153,
+    "sha256": "98cb0451a04dd2ae9685c1d42344f9c95b973d3e4b223b1b0c814b164a052434"
+  },
+  "outpost/docs/previews/30-volcanic-dawn.jpg": {
+    "bytes": 253717,
+    "sha256": "29c943537a5b9f2f772d0bdb82826f1302c9a49e98742cc02cd68e82fa9dd89e"
+  },
+  "outpost/docs/previews/31-steppe-sunset.jpg": {
+    "bytes": 198850,
+    "sha256": "7c30a8073d3d1b6e305de0ec7af6b7f9825ff8697dcbed671be5a1bece344fe4"
+  },
+  "outpost/docs/previews/32-tropical-archipelago-sunset.jpg": {
+    "bytes": 190295,
+    "sha256": "12ee2375521672ed3d19d1857ba4dc92c7cf7b7f61d3e5cbc63fd74efea5d8cb"
+  },
+  "outpost/docs/previews/33-alpine-dawn.jpg": {
+    "bytes": 220083,
+    "sha256": "ef33bf5292a252cbdc886c08fab3e82b6c50eb13c3993b576c9cc657ad21f611"
+  },
+  "outpost/docs/previews/34-rolling-hills-sunset.jpg": {
+    "bytes": 218878,
+    "sha256": "ce057e658d9cfebb81230d4780112677ff5cb4a75b3779a1a49d6c7b29a5b3f1"
+  },
+  "outpost/docs/previews/35-water-city-sunset.jpg": {
+    "bytes": 186929,
+    "sha256": "7baa70a3853a5d96a5836a0f7cbb419dfea9d0c5bcbc878e5be1ea06c54de35b"
+  },
+  "outpost/docs/previews/36-overgrown-ruins-dawn.jpg": {
+    "bytes": 247940,
+    "sha256": "cbe68e65a3d1d5c88f0f548f831bc8864073cc9aa44300a96fbb713fe35bc610"
+  },
+  "outpost/docs/prompts/13-forest-night-relight.txt": {
+    "bytes": 2325,
+    "sha256": "b68e92ac88044067c322552e80fcff2d8de232b4cec2ed1c05eeadf4b902eb03"
+  },
+  "outpost/docs/prompts/13-forest-night.txt": {
+    "bytes": 1363,
+    "sha256": "922caf79ebefb59670f38f6bb0dbaec04689b44c2e3bba3916b8f19dbe589348"
+  },
+  "outpost/docs/prompts/14-desert-night-relight.txt": {
+    "bytes": 2318,
+    "sha256": "79056617a940b292bce9f8239ab51d985a6d7b1a4d63dd75a639b7155fdef28a"
+  },
+  "outpost/docs/prompts/14-desert-night.txt": {
+    "bytes": 1330,
+    "sha256": "fd7134732b89539c36cd6c4c2821dacda9787fdafdbc2834bbcbeec62cf2cfe3"
+  },
+  "outpost/docs/prompts/15-mediterranean-night-relight.txt": {
+    "bytes": 2355,
+    "sha256": "9cb8063eabe1e0d8e8781d05f529af2a33819a4a6ad13488818c4fa578a5fc5f"
+  },
+  "outpost/docs/prompts/15-mediterranean-night.txt": {
+    "bytes": 1359,
+    "sha256": "6bebe077c6ebe89b057610b57afd7ab854f84fdb9019bdc61b6dcef846e28387"
+  },
+  "outpost/docs/prompts/16-tundra-night-relight.txt": {
+    "bytes": 2352,
+    "sha256": "e4f3549c81a32f479b0ac9e482f57b3539ef6b92f199081d602c71eed4d9626f"
+  },
+  "outpost/docs/prompts/16-tundra-night.txt": {
+    "bytes": 1339,
+    "sha256": "da9ab321f5f601ed2803f20f7683998d177060d18bd884d18dc5026381867ad5"
+  },
+  "outpost/docs/prompts/17-swamp-night-relight.txt": {
+    "bytes": 2399,
+    "sha256": "1632b5c44d40686f5c93ea3dabaf3de847765a18def04a01a735e13e3f233241"
+  },
+  "outpost/docs/prompts/17-swamp-night.txt": {
+    "bytes": 1328,
+    "sha256": "6350cd24cea1588025dc426f0eda7960d4a540ed17fa306a83e7587db9e7b04a"
+  },
+  "outpost/docs/prompts/18-volcanic-night-relight.txt": {
+    "bytes": 2378,
+    "sha256": "f022a6afc8b525784685646176932f1ea3e653047313ed1ad11d0e650c1a91ab"
+  },
+  "outpost/docs/prompts/18-volcanic-night.txt": {
+    "bytes": 1373,
+    "sha256": "da87b6aa189c70ad4df8f84f76e9ed33d9790e7e5f55af0c6c1e8c5653f635c7"
+  },
+  "outpost/docs/prompts/19-steppe-night-relight.txt": {
+    "bytes": 2372,
+    "sha256": "db83a77cb74edb9cb7cab4a856937dd087dac854ed8c8f323abea479cea2ff57"
+  },
+  "outpost/docs/prompts/19-steppe-night.txt": {
+    "bytes": 1342,
+    "sha256": "f8dfdd4c0f978f06a7fd40b5655fad832af4a64f6bd8a9046f070c793168ac1c"
+  },
+  "outpost/docs/prompts/20-tropical-archipelago-night-relight.txt": {
+    "bytes": 1411,
+    "sha256": "1615796f3f0094d4f72ae2090130a0378116c21eef73f7d981b87e3b47feffc4"
+  },
+  "outpost/docs/prompts/20-tropical-archipelago-night.txt": {
+    "bytes": 1361,
+    "sha256": "504e358587891f8085a0fe4bc3a65ba05c3ac6783953635ee979d4d8a51502ca"
+  },
+  "outpost/docs/prompts/21-alpine-night-relight.txt": {
+    "bytes": 1870,
+    "sha256": "de74b47afe6dc0737643f7dd93272dda8eae32315c8cbe515deca9fc3bcbaa80"
+  },
+  "outpost/docs/prompts/21-alpine-night.txt": {
+    "bytes": 1330,
+    "sha256": "b57b03ac2855ff846fa1181e07f7d53daf3da588973dd25497e902bdcfc4a79a"
+  },
+  "outpost/docs/prompts/22-rolling-hills-night-relight.txt": {
+    "bytes": 2349,
+    "sha256": "5e749618ec23e6b9c4950eb7e4a1a804965faedd6ca7c067dff1b3b7d0007c65"
+  },
+  "outpost/docs/prompts/22-rolling-hills-night.txt": {
+    "bytes": 1361,
+    "sha256": "09f5804167fe14ff69162da471f6d24f30760946c77bb63965e77a882e6907df"
+  },
+  "outpost/docs/prompts/23-water-city-night-relight.txt": {
+    "bytes": 2375,
+    "sha256": "1661521e84a273c4d2b438c6dafe65324fa5c8ab92469d65efcbe06b2952edc6"
+  },
+  "outpost/docs/prompts/23-water-city-night.txt": {
+    "bytes": 1361,
+    "sha256": "c80874ac15a71a44ac8f6ed70667ee2e3b2f718c678b670f504b1f313d423624"
+  },
+  "outpost/docs/prompts/24-overgrown-ruins-night-relight.txt": {
+    "bytes": 2383,
+    "sha256": "4d1562a1c78542f73dc1f712357893359ea61329d064bdb8532b0c8795006776"
+  },
+  "outpost/docs/prompts/24-overgrown-ruins-night.txt": {
+    "bytes": 1333,
+    "sha256": "bb73eff415c5bd1a9626c8b7965e12b1a9886c3889f35a7cdbf74e3c483588d9"
+  },
+  "outpost/docs/prompts/25-forest-dawn.txt": {
+    "bytes": 1301,
+    "sha256": "8f370bfd491cb748368c30af87f6911d6bfd8abfbdd7c20410124d14071f9fcd"
+  },
+  "outpost/docs/prompts/26-desert-sunset.txt": {
+    "bytes": 1274,
+    "sha256": "53fa67a5abf494adbdc591d60e9bece6edda01f850a74b1ad7df8f33a90708d5"
+  },
+  "outpost/docs/prompts/27-mediterranean-sunset.txt": {
+    "bytes": 1294,
+    "sha256": "7f91b8edf205b0edf5e8916ee17b734a942f303e78b22771dfc4d929e487c637"
+  },
+  "outpost/docs/prompts/28-tundra-dawn.txt": {
+    "bytes": 1275,
+    "sha256": "6d6def15aacb5139a130bc5ee9e9c53137e03ea215caa35df07fbe29dc1b7272"
+  },
+  "outpost/docs/prompts/29-swamp-dawn.txt": {
+    "bytes": 1272,
+    "sha256": "867c4138d90dc07951cb7d29185c1e42841f6898598337a52211735ca9f19759"
+  },
+  "outpost/docs/prompts/30-volcanic-dawn.txt": {
+    "bytes": 1328,
+    "sha256": "320640fbe6b9827794ad8ceb2c53c2b811073eb5bd8e29da29923fb422519709"
+  },
+  "outpost/docs/prompts/31-steppe-sunset.txt": {
+    "bytes": 1304,
+    "sha256": "e4d10e6f37ccf248317354d26d541a5983a6a57a3ed9433cce7efa849441631c"
+  },
+  "outpost/docs/prompts/32-tropical-archipelago-sunset.txt": {
+    "bytes": 1297,
+    "sha256": "4cb5ebeeb5deb966aa7e6103327b650a43bc2e736d843d3ef8632e19ba9bd4b0"
+  },
+  "outpost/docs/prompts/33-alpine-dawn.txt": {
+    "bytes": 1284,
+    "sha256": "be78b7212a3b88f2c788aad4b2dbb2fd143626cc455ac466071aee3d692ca532"
+  },
+  "outpost/docs/prompts/34-rolling-hills-sunset.txt": {
+    "bytes": 1306,
+    "sha256": "520f2fe2d9bdd97bd8d0ed1381b2a09c337cc7e689690229a9068f9c0ff465e6"
+  },
+  "outpost/docs/prompts/35-water-city-sunset.txt": {
+    "bytes": 1325,
+    "sha256": "d549b8d45e5e41c510332450c7c64318754f225b13b7ab71b729bb8149ade2e0"
+  },
+  "outpost/docs/prompts/36-overgrown-ruins-dawn.txt": {
+    "bytes": 1275,
+    "sha256": "e6f3f1d90c291dbebf97071de157191a6d12441f7b3b12bea250d3c6888bb53d"
+  },
+  "outpost/docs/prompts/README.md": {
+    "bytes": 1359,
+    "sha256": "1aa1e58dfed16ad02e746d1c80564c13d9820eba0045c33245becf3af6e48445"
+  },
+  "outpost/docs/prompts/golden-hour-wallpapers.json": {
+    "bytes": 19360,
+    "sha256": "a23ae11397c63ec6cbdbc304e800e2066cc82314af5f928773b8f7410f914e1c"
+  },
+  "outpost/docs/prompts/night-wallpapers.json": {
+    "bytes": 57361,
+    "sha256": "2c7c3946024a5efaadd12280bc8bf535c4c88f28eec5279d05bcbc0ba991d11a"
+  },
+  "outpost/docs/screenshots/desktop.webp": {
+    "bytes": 456632,
+    "sha256": "5590c0c31513eac05894df303a9acd7262c1e9837836065ee119efdc81a719cf"
+  },
+  "outpost/docs/screenshots/hero.webp": {
+    "bytes": 233682,
+    "sha256": "4706e3e5f493d871f5e8590a5f7a74b5606d719e1ad8402533013ee4efd0c951"
+  },
+  "outpost/docs/screenshots/lock.webp": {
+    "bytes": 16118,
+    "sha256": "dd2065b0d89a750130e46baeed6f3ee5a000728bf9860755be7d8591b237bf66"
+  },
+  "outpost/docs/screenshots/menu.webp": {
+    "bytes": 262552,
+    "sha256": "b7a903e438bf0319a6c670715ad14c193e1829bcc45ff97705275a59a670d8eb"
+  },
+  "outpost/docs/screenshots/terminal.webp": {
+    "bytes": 164246,
+    "sha256": "b88d23bb290bdbefa653665908663654ad6e103f4debdbd1e3c32f459dc9dc88"
+  },
+  "outpost/hyprlock.conf": {
+    "bytes": 268,
+    "sha256": "36b4d0ab67be18d94fc1ab7ab182f5cdc5638a6858f9a147362634e7fe780d63"
+  },
+  "outpost/icons.theme": {
+    "bytes": 16,
+    "sha256": "ca63484665b94ba8a2b9fa5bb33f287d8fbe61f4c1ffd651672b5093f650d4cd"
+  },
+  "outpost/preview-unlock.png": {
+    "bytes": 53943,
+    "sha256": "9af415ddb9c4140ea5263080c35bf7341f39a7f04da222aad5bc64c32a5832b1"
+  },
+  "outpost/preview.png": {
+    "bytes": 3294956,
+    "sha256": "304cfc6ed525b5f0addab6331532956caf9cbb64a74d4daf2c25ba88ca9cedaa"
+  },
+  "outpost/screensaver.txt": {
+    "bytes": 2182,
+    "sha256": "96b4340fcca8ac8a552754ed55b306060f63ebe01cb6ee3220db238d3705cc73"
+  },
+  "outpost/scripts/check_theme.py": {
+    "bytes": 5157,
+    "sha256": "69e80b296fca19ce5bdcde5cf02b2f23cf8137ce3927dd3aabad07d0e1d2433d"
+  },
+  "outpost/scripts/prepare-backgrounds.sh": {
+    "bytes": 358,
+    "sha256": "7361e7d3256a81943755509dbec82cf6f3dbbb88a20a58fa132b9b811dee280c"
+  },
+  "outpost/shell.toml": {
+    "bytes": 2614,
+    "sha256": "6c5b610dfb64b8a8d22b658592ba3404362b5b68f9cfe844c88b4584f524bb55"
+  },
+  "outpost/unlock.png": {
+    "bytes": 93324,
+    "sha256": "bba53f8fe9d5e7b69bf620975ef02d3d0cac976eaa14d95c9064e7541ef3b178"
+  },
+  "profiles.json": {
+    "bytes": 3029,
+    "sha256": "95aaa37d8139b3cc5e9ebcda499eefe620f9f0873ea0a21d48e1d0c8f95c3e57"
+  },
+  "shell.json": {
+    "bytes": 2421,
+    "sha256": "1bc4b9d39897417bb60ac23e390e2398d765567ceb52a8c5967f975b885e373c"
+  },
+  "skill/SKILL.md": {
+    "bytes": 14353,
+    "sha256": "db8d063138bcb18d0a4822e3566190f1d54b5caad55bdc5a7bb235fdaf7ce0e7"
+  },
+  "skill/capture.md": {
+    "bytes": 2989,
+    "sha256": "8f4752ce04c653c4483ab8e6d980ba504189595bb5c8348fb2ae996b47154f0b"
+  },
+  "skill/contributing.md": {
+    "bytes": 2503,
+    "sha256": "d0f8cf1582bc723cdfcec75413ead37c12080de15aba4f7d5a441182d368591f"
+  },
+  "skill/hooks.md": {
+    "bytes": 1511,
+    "sha256": "19f5071daccbd21f42446b865b9ce630f9469172c8d3fc51d706db76faaa3182"
+  },
+  "skill/hyprland.md": {
+    "bytes": 3937,
+    "sha256": "43eeca567220c5be9f277884aad06dc994c96494146e03a52d9a68111c44d5d2"
+  },
+  "skill/plugins.md": {
+    "bytes": 7994,
+    "sha256": "b751dd2917e82bfbd057004d5473fe6ede2b92bae2a6a108ff1f9c3da0ff3172"
+  },
+  "skill/theming.md": {
+    "bytes": 3245,
+    "sha256": "2122773366e589c36ddd9a4b74b9bb96da96190b5f1434197e0a1ffad0942d36"
+  },
+  "theme/colors.toml": {
+    "bytes": 652,
+    "sha256": "569b877be331dc52b67502590098a77211f9373c78fc3b0a00db0fa316d5ef14"
+  },
+  "theme/shell.toml": {
+    "bytes": 8776,
+    "sha256": "13ff812752cbad29e95985d231332c7a8c15dbb7a1041334c10739d37a76d3cf"
+  },
+  "theme/vscode.json": {
+    "bytes": 55,
+    "sha256": "e79b6b9181203feec9195b0681096440e375f348d5e26037c8caa5887d05bf89"
+  },
+  "volume": {
+    "bytes": 2392,
+    "sha256": "e5f9fbe4b7b2ded7998ef9ac442c9efb29e85d49967c0c7614595e8ad0e3d575"
+  },
+  "wallpapers/01-forest.webp": {
+    "bytes": 1033324,
+    "sha256": "9fb480a4a51b8c24ee8a07d166000559b806d842a7a8eded101ec66948a76fce"
+  },
+  "wallpapers/14-desert-night.webp": {
+    "bytes": 653434,
+    "sha256": "94aaf94778c347d50e32681301f7c846605a417ca99c6e6a801aad2a93e54f33"
+  },
+  "wallpapers/32-tropical-archipelago-sunset.webp": {
+    "bytes": 790216,
+    "sha256": "2cc9672579abda8b3c08c55baea06a5ce418adcbe77cd916c42bcfbe9f581f8b"
+  },
+  "wallpapers/Lighthing-Wallpaper.jpg": {
+    "bytes": 254891,
+    "sha256": "1004c220259276d7f0971bdee8da7a952b9551dfb70ef1367a765940a6948951"
+  },
+  "wallpapers/arch_wallpaper-2.jpg": {
+    "bytes": 42387,
+    "sha256": "0c447789ff59b921747ec44159488362b5f609ef7dd2e2d57fd233087079920f"
+  },
+  "wallpapers/arch_wallpaper.jpg": {
+    "bytes": 16683,
+    "sha256": "7bd3a28f3ee8f1e03c939fbe4799160b30adda349d6a0b449edd0da5ee0e1d2d"
+  },
+  "wallpapers/blue-abstract.jpg": {
+    "bytes": 2878414,
+    "sha256": "b971f40fdcee9a8fd814eeee3b253102a64c96dc28c7dab9b3d57a7aa5fc9062"
+  },
+  "wallpapers/dark-abstract.png": {
+    "bytes": 3972196,
+    "sha256": "24e98120c15750704855bbb6c593ae96516c4a5c72636256afe6585e338f40e8"
+  },
+  "wallpapers/macos-classic-dark.png": {
+    "bytes": 48898,
+    "sha256": "de8e2dd475b4e909716ac6bd86e79d7955a74bfe783b5e06c0699b432b188a8b"
+  },
+  "wallpapers/mountain-1.jpg": {
+    "bytes": 1194745,
+    "sha256": "4a3cb50163670ae96c046080a3230e795e1494e5137aaada326a5edfa4209c0d"
+  },
+  "wallpapers/wallhaven-1k6ljv.jpg": {
+    "bytes": 2352143,
+    "sha256": "46c8452024fbfbaffcd875ef9fb5103e5af4143cc44889888810df491ce876ac"
+  },
+  "wallpapers/wallhaven-yqv2wx.jpg": {
+    "bytes": 876938,
+    "sha256": "5af1dfe22a04275d480108f4b94e2337551587599e9d9fcce74660ec253939c6"
+  }
+}

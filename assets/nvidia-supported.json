@@ -1,0 +1,1201 @@
+{
+  "branch": "580",
+  "version_reference": "580.178.04",
+  "sources": [
+    "https://download.nvidia.com/XFree86/Linux-x86_64/580.178.04/README/supportedchips.html",
+    "https://download.nvidia.com/XFree86/Linux-x86_64/580.178.04/README/kernel_open.html"
+  ],
+  "devices": {
+    "1340": [
+      "NVIDIA GeForce 830A",
+      "NVIDIA GeForce 830M"
+    ],
+    "1341": [
+      "NVIDIA GeForce 840A",
+      "NVIDIA GeForce 840M"
+    ],
+    "1344": [
+      "NVIDIA GeForce 845M"
+    ],
+    "1346": [
+      "NVIDIA GeForce 930A",
+      "NVIDIA GeForce 930M"
+    ],
+    "1347": [
+      "NVIDIA GeForce 940A",
+      "NVIDIA GeForce 940M"
+    ],
+    "1348": [
+      "NVIDIA GeForce 945A",
+      "NVIDIA GeForce 945M"
+    ],
+    "1349": [
+      "NVIDIA GeForce 930A",
+      "NVIDIA GeForce 930M"
+    ],
+    "134b": [
+      "NVIDIA GeForce 940MX"
+    ],
+    "134d": [
+      "NVIDIA GeForce 940MX"
+    ],
+    "134e": [
+      "NVIDIA GeForce 930MX"
+    ],
+    "134f": [
+      "NVIDIA GeForce 920MX"
+    ],
+    "137a": [
+      "Quadro K620M",
+      "Quadro M500M"
+    ],
+    "137b": [
+      "Quadro M520"
+    ],
+    "1380": [
+      "NVIDIA GeForce GTX 750 Ti"
+    ],
+    "1381": [
+      "NVIDIA GeForce GTX 750"
+    ],
+    "1382": [
+      "NVIDIA GeForce GTX 745"
+    ],
+    "1390": [
+      "NVIDIA GeForce 845M"
+    ],
+    "1391": [
+      "NVIDIA GeForce GTX 850A",
+      "NVIDIA GeForce GTX 850M"
+    ],
+    "1392": [
+      "NVIDIA GeForce GPU",
+      "NVIDIA GeForce GTX 750 Ti",
+      "NVIDIA GeForce GTX 860M"
+    ],
+    "1393": [
+      "NVIDIA GeForce 840M"
+    ],
+    "1398": [
+      "NVIDIA GeForce 845M"
+    ],
+    "1399": [
+      "NVIDIA GeForce 945M"
+    ],
+    "139a": [
+      "NVIDIA GeForce GTX 950A",
+      "NVIDIA GeForce GTX 950M"
+    ],
+    "139b": [
+      "NVIDIA GeForce GTX 750 Ti",
+      "NVIDIA GeForce GTX 750Ti",
+      "NVIDIA GeForce GTX 860M",
+      "NVIDIA GeForce GTX 960A",
+      "NVIDIA GeForce GTX 960M"
+    ],
+    "139c": [
+      "NVIDIA GeForce 940M"
+    ],
+    "139d": [
+      "NVIDIA GeForce GTX 750 Ti"
+    ],
+    "13b0": [
+      "Quadro M2000M"
+    ],
+    "13b1": [
+      "Quadro M1000M"
+    ],
+    "13b2": [
+      "Quadro M600M"
+    ],
+    "13b3": [
+      "Quadro K2200M"
+    ],
+    "13b4": [
+      "Quadro M620"
+    ],
+    "13b6": [
+      "Quadro M1200"
+    ],
+    "13b9": [
+      "NVS 810"
+    ],
+    "13ba": [
+      "Quadro K2200"
+    ],
+    "13bb": [
+      "Quadro K620"
+    ],
+    "13bc": [
+      "Quadro K1200"
+    ],
+    "13c0": [
+      "NVIDIA GeForce GTX 980"
+    ],
+    "13c2": [
+      "NVIDIA GeForce GTX 970"
+    ],
+    "13d7": [
+      "NVIDIA GeForce GTX 980M"
+    ],
+    "13d8": [
+      "NVIDIA GeForce GTX 960",
+      "NVIDIA GeForce GTX 970M"
+    ],
+    "13d9": [
+      "NVIDIA GeForce GTX 965M"
+    ],
+    "13da": [
+      "NVIDIA GeForce GTX 980"
+    ],
+    "13f0": [
+      "Quadro M5000"
+    ],
+    "13f1": [
+      "Quadro M4000"
+    ],
+    "13f2": [
+      "Tesla M60"
+    ],
+    "13f3": [
+      "Tesla M6"
+    ],
+    "13f8": [
+      "Quadro M5000 SE",
+      "Quadro M5000M"
+    ],
+    "13f9": [
+      "Quadro M4000M"
+    ],
+    "13fa": [
+      "Quadro M3000 SE",
+      "Quadro M3000M"
+    ],
+    "13fb": [
+      "Quadro M5500"
+    ],
+    "1401": [
+      "NVIDIA GeForce GTX 960"
+    ],
+    "1402": [
+      "NVIDIA GeForce GTX 950"
+    ],
+    "1406": [
+      "NVIDIA GeForce GTX 960"
+    ],
+    "1407": [
+      "NVIDIA GeForce GTX 750"
+    ],
+    "1427": [
+      "NVIDIA GeForce GTX 950",
+      "NVIDIA GeForce GTX 965M"
+    ],
+    "1430": [
+      "Quadro M2000"
+    ],
+    "1431": [
+      "Tesla M4"
+    ],
+    "1436": [
+      "Quadro M2200"
+    ],
+    "15f0": [
+      "Quadro GP100"
+    ],
+    "15f7": [
+      "Tesla P100-PCIE-12GB"
+    ],
+    "15f8": [
+      "Tesla P100-PCIE-16GB"
+    ],
+    "15f9": [
+      "Tesla P100-SXM2-16GB"
+    ],
+    "1617": [
+      "NVIDIA GeForce GTX 980M"
+    ],
+    "1618": [
+      "NVIDIA GeForce GTX 970M"
+    ],
+    "1619": [
+      "NVIDIA GeForce GTX 965M"
+    ],
+    "161a": [
+      "NVIDIA GeForce GTX 980"
+    ],
+    "1667": [
+      "NVIDIA GeForce GTX 965M"
+    ],
+    "174d": [
+      "NVIDIA GeForce MX130"
+    ],
+    "174e": [
+      "NVIDIA GeForce MX110"
+    ],
+    "179c": [
+      "NVIDIA GeForce 940MX"
+    ],
+    "17c2": [
+      "NVIDIA GeForce GTX TITAN X"
+    ],
+    "17c8": [
+      "NVIDIA GeForce GTX 980 Ti"
+    ],
+    "17f0": [
+      "Quadro M6000"
+    ],
+    "17f1": [
+      "Quadro M6000 24GB"
+    ],
+    "17fd": [
+      "Tesla M40",
+      "Tesla M40 24GB"
+    ],
+    "1b00": [
+      "NVIDIA TITAN X (Pascal)"
+    ],
+    "1b02": [
+      "NVIDIA TITAN Xp",
+      "NVIDIA TITAN Xp COLLECTORS EDITION"
+    ],
+    "1b06": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "1b30": [
+      "Quadro P6000"
+    ],
+    "1b38": [
+      "Tesla P40"
+    ],
+    "1b80": [
+      "NVIDIA GeForce GTX 1080"
+    ],
+    "1b81": [
+      "NVIDIA GeForce GTX 1070"
+    ],
+    "1b82": [
+      "NVIDIA GeForce GTX 1070 Ti"
+    ],
+    "1b83": [
+      "NVIDIA GeForce GTX 1060 6GB"
+    ],
+    "1b84": [
+      "NVIDIA GeForce GTX 1060 3GB"
+    ],
+    "1ba0": [
+      "NVIDIA GeForce GTX 1080",
+      "NVIDIA GeForce GTX 1080 with Max-Q Design"
+    ],
+    "1ba1": [
+      "NVIDIA GeForce GTX 1070",
+      "NVIDIA GeForce GTX 1070 with Max-Q Design"
+    ],
+    "1ba2": [
+      "NVIDIA GeForce GTX 1070"
+    ],
+    "1bb0": [
+      "Quadro P5000"
+    ],
+    "1bb1": [
+      "Quadro P4000"
+    ],
+    "1bb3": [
+      "Tesla P4"
+    ],
+    "1bb4": [
+      "Tesla P6"
+    ],
+    "1bb5": [
+      "Quadro P5200",
+      "Quadro P5200 with Max-Q Design"
+    ],
+    "1bb6": [
+      "Quadro P5000"
+    ],
+    "1bb7": [
+      "Quadro P4000",
+      "Quadro P4000 with Max-Q Design"
+    ],
+    "1bb8": [
+      "Quadro P3000"
+    ],
+    "1bb9": [
+      "Quadro P4200",
+      "Quadro P4200 with Max-Q Design"
+    ],
+    "1bbb": [
+      "Quadro P3200",
+      "Quadro P3200 with Max-Q Design"
+    ],
+    "1be0": [
+      "NVIDIA GeForce GTX 1080",
+      "NVIDIA GeForce GTX 1080 with Max-Q Design"
+    ],
+    "1be1": [
+      "NVIDIA GeForce GTX 1070",
+      "NVIDIA GeForce GTX 1070 with Max-Q Design"
+    ],
+    "1c02": [
+      "NVIDIA GeForce GTX 1060 3GB"
+    ],
+    "1c03": [
+      "NVIDIA GeForce GTX 1060 6GB"
+    ],
+    "1c04": [
+      "NVIDIA GeForce GTX 1060 5GB"
+    ],
+    "1c06": [
+      "NVIDIA GeForce GTX 1060 6GB"
+    ],
+    "1c20": [
+      "NVIDIA GeForce GTX 1060",
+      "NVIDIA GeForce GTX 1060 with Max-Q Design"
+    ],
+    "1c21": [
+      "NVIDIA GeForce GTX 1050 Ti"
+    ],
+    "1c22": [
+      "NVIDIA GeForce GTX 1050"
+    ],
+    "1c23": [
+      "NVIDIA GeForce GTX 1060"
+    ],
+    "1c30": [
+      "Quadro P2000"
+    ],
+    "1c31": [
+      "Quadro P2200"
+    ],
+    "1c60": [
+      "NVIDIA GeForce GTX 1060",
+      "NVIDIA GeForce GTX 1060 with Max-Q Design"
+    ],
+    "1c61": [
+      "NVIDIA GeForce GTX 1050 Ti"
+    ],
+    "1c62": [
+      "NVIDIA GeForce GTX 1050"
+    ],
+    "1c81": [
+      "NVIDIA GeForce GTX 1050"
+    ],
+    "1c82": [
+      "NVIDIA GeForce GTX 1050 Ti"
+    ],
+    "1c83": [
+      "NVIDIA GeForce GTX 1050"
+    ],
+    "1c8c": [
+      "NVIDIA GeForce GTX 1050 Ti",
+      "NVIDIA GeForce GTX 1050 Ti with Max-Q Design"
+    ],
+    "1c8d": [
+      "NVIDIA GeForce GTX 1050",
+      "NVIDIA GeForce GTX 1050 with Max-Q Design"
+    ],
+    "1c8f": [
+      "NVIDIA GeForce GTX 1050 Ti",
+      "NVIDIA GeForce GTX 1050 Ti with Max-Q Design"
+    ],
+    "1c90": [
+      "NVIDIA GeForce MX150",
+      "NVIDIA GeForce MX250"
+    ],
+    "1c91": [
+      "NVIDIA GeForce GTX 1050",
+      "NVIDIA GeForce GTX 1050 with Max-Q Design"
+    ],
+    "1c92": [
+      "NVIDIA GeForce GTX 1050",
+      "NVIDIA GeForce GTX 1050 with Max-Q Design"
+    ],
+    "1c94": [
+      "NVIDIA GeForce MX350"
+    ],
+    "1c96": [
+      "NVIDIA GeForce MX350"
+    ],
+    "1cb1": [
+      "Quadro P1000"
+    ],
+    "1cb2": [
+      "Quadro P600"
+    ],
+    "1cb3": [
+      "Quadro P400"
+    ],
+    "1cb6": [
+      "Quadro P620"
+    ],
+    "1cba": [
+      "Quadro P2000",
+      "Quadro P2000 with Max-Q Design"
+    ],
+    "1cbb": [
+      "Quadro P1000"
+    ],
+    "1cbc": [
+      "Quadro P600"
+    ],
+    "1cbd": [
+      "Quadro P620"
+    ],
+    "1cfa": [
+      "Quadro P2000"
+    ],
+    "1d01": [
+      "NVIDIA GeForce GT 1030"
+    ],
+    "1d02": [
+      "NVIDIA GeForce GT 1010"
+    ],
+    "1d10": [
+      "NVIDIA GeForce MX150"
+    ],
+    "1d11": [
+      "NVIDIA GeForce MX230"
+    ],
+    "1d12": [
+      "NVIDIA GeForce MX150"
+    ],
+    "1d13": [
+      "NVIDIA GeForce MX250"
+    ],
+    "1d16": [
+      "NVIDIA GeForce MX330"
+    ],
+    "1d33": [
+      "Quadro P500"
+    ],
+    "1d34": [
+      "Quadro P520"
+    ],
+    "1d52": [
+      "NVIDIA GeForce MX250"
+    ],
+    "1d81": [
+      "NVIDIA TITAN V"
+    ],
+    "1db1": [
+      "Tesla V100-SXM2-16GB",
+      "Tesla V100-SXM2-16GB-LS"
+    ],
+    "1db3": [
+      "Tesla V100-FHHL-16GB"
+    ],
+    "1db4": [
+      "Tesla V100-PCIE-16GB",
+      "Tesla V100-PCIE-16GB-LS"
+    ],
+    "1db5": [
+      "Tesla V100-SXM2-32GB",
+      "Tesla V100-SXM2-32GB-LS"
+    ],
+    "1db6": [
+      "Tesla V100-PCIE-32GB"
+    ],
+    "1db7": [
+      "Tesla V100-DGXS-32GB"
+    ],
+    "1db8": [
+      "Tesla V100-SXM3-32GB",
+      "Tesla V100-SXM3-32GB-H"
+    ],
+    "1dba": [
+      "NVIDIA TITAN V JHH Special Edition",
+      "Quadro GV100"
+    ],
+    "1df6": [
+      "Tesla V100S-PCIE-32GB"
+    ],
+    "1e02": [
+      "NVIDIA TITAN RTX"
+    ],
+    "1e04": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "1e07": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "1e30": [
+      "Quadro RTX 6000",
+      "Quadro RTX 8000"
+    ],
+    "1e36": [
+      "Quadro RTX 6000"
+    ],
+    "1e78": [
+      "Quadro RTX 6000",
+      "Quadro RTX 8000"
+    ],
+    "1e81": [
+      "NVIDIA GeForce RTX 2080 SUPER"
+    ],
+    "1e82": [
+      "NVIDIA GeForce RTX 2080"
+    ],
+    "1e84": [
+      "NVIDIA GeForce RTX 2070 SUPER"
+    ],
+    "1e87": [
+      "NVIDIA GeForce RTX 2080"
+    ],
+    "1e89": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1e90": [
+      "NVIDIA GeForce RTX 2080",
+      "NVIDIA GeForce RTX 2080 with Max-Q Design"
+    ],
+    "1e91": [
+      "NVIDIA GeForce RTX 2070 Super",
+      "NVIDIA GeForce RTX 2070 Super with Max-Q Design"
+    ],
+    "1e93": [
+      "NVIDIA GeForce RTX 2080 Super",
+      "NVIDIA GeForce RTX 2080 Super with Max-Q Design"
+    ],
+    "1eb0": [
+      "Quadro RTX 5000"
+    ],
+    "1eb1": [
+      "Quadro RTX 4000"
+    ],
+    "1eb5": [
+      "Quadro RTX 5000",
+      "Quadro RTX 5000 with Max-Q Design"
+    ],
+    "1eb6": [
+      "Quadro RTX 4000",
+      "Quadro RTX 4000 with Max-Q Design"
+    ],
+    "1ec2": [
+      "NVIDIA GeForce RTX 2070 SUPER"
+    ],
+    "1ec7": [
+      "NVIDIA GeForce RTX 2070 SUPER"
+    ],
+    "1ed0": [
+      "NVIDIA GeForce RTX 2080",
+      "NVIDIA GeForce RTX 2080 with Max-Q Design"
+    ],
+    "1ed1": [
+      "NVIDIA GeForce RTX 2070 Super",
+      "NVIDIA GeForce RTX 2070 Super with Max-Q Design"
+    ],
+    "1ed3": [
+      "NVIDIA GeForce RTX 2080 Super",
+      "NVIDIA GeForce RTX 2080 Super with Max-Q Design"
+    ],
+    "1ef5": [
+      "Quadro RTX 5000"
+    ],
+    "1f02": [
+      "NVIDIA GeForce RTX 2070"
+    ],
+    "1f03": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1f06": [
+      "NVIDIA GeForce RTX 2060 SUPER"
+    ],
+    "1f07": [
+      "NVIDIA GeForce RTX 2070"
+    ],
+    "1f08": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1f0a": [
+      "NVIDIA GeForce GTX 1650"
+    ],
+    "1f10": [
+      "NVIDIA GeForce RTX 2070",
+      "NVIDIA GeForce RTX 2070 with Max-Q Design"
+    ],
+    "1f11": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1f12": [
+      "NVIDIA GeForce RTX 2060",
+      "NVIDIA GeForce RTX 2060 with Max-Q Design"
+    ],
+    "1f14": [
+      "NVIDIA GeForce RTX 2070",
+      "NVIDIA GeForce RTX 2070 with Max-Q Design"
+    ],
+    "1f15": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1f36": [
+      "Quadro RTX 3000",
+      "Quadro RTX 3000 with Max-Q Design"
+    ],
+    "1f42": [
+      "NVIDIA GeForce RTX 2060 SUPER"
+    ],
+    "1f47": [
+      "NVIDIA GeForce RTX 2060 SUPER"
+    ],
+    "1f50": [
+      "NVIDIA GeForce RTX 2070",
+      "NVIDIA GeForce RTX 2070 with Max-Q Design"
+    ],
+    "1f51": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1f54": [
+      "NVIDIA GeForce RTX 2070",
+      "NVIDIA GeForce RTX 2070 with Max-Q Design"
+    ],
+    "1f55": [
+      "NVIDIA GeForce RTX 2060"
+    ],
+    "1f82": [
+      "NVIDIA GeForce GTX 1650"
+    ],
+    "1f83": [
+      "NVIDIA GeForce GTX 1630"
+    ],
+    "1f91": [
+      "NVIDIA GeForce GTX 1650",
+      "NVIDIA GeForce GTX 1650 with Max-Q Design"
+    ],
+    "1f95": [
+      "NVIDIA GeForce GTX 1650 Ti",
+      "NVIDIA GeForce GTX 1650 Ti with Max-Q Design"
+    ],
+    "1f96": [
+      "NVIDIA GeForce GTX 1650",
+      "NVIDIA GeForce GTX 1650 with Max-Q Design"
+    ],
+    "1f97": [
+      "NVIDIA GeForce MX450"
+    ],
+    "1f98": [
+      "NVIDIA GeForce MX450"
+    ],
+    "1f99": [
+      "NVIDIA GeForce GTX 1650",
+      "NVIDIA GeForce GTX 1650 with Max-Q Design"
+    ],
+    "1f9c": [
+      "NVIDIA GeForce MX450"
+    ],
+    "1f9d": [
+      "NVIDIA GeForce GTX 1650",
+      "NVIDIA GeForce GTX 1650 with Max-Q Design"
+    ],
+    "1f9f": [
+      "NVIDIA GeForce MX550"
+    ],
+    "1fa0": [
+      "NVIDIA GeForce MX550"
+    ],
+    "1fb1": [
+      "NVIDIA T600"
+    ],
+    "1fb2": [
+      "NVIDIA T400"
+    ],
+    "1fb6": [
+      "NVIDIA T600 Laptop GPU"
+    ],
+    "1fb7": [
+      "NVIDIA T550 Laptop GPU"
+    ],
+    "1fb8": [
+      "Quadro T2000",
+      "Quadro T2000 with Max-Q Design"
+    ],
+    "1fb9": [
+      "Quadro T1000",
+      "Quadro T1000 with Max-Q Design"
+    ],
+    "1fba": [
+      "NVIDIA T600 Laptop GPU"
+    ],
+    "1fbb": [
+      "NVIDIA T500"
+    ],
+    "1fbc": [
+      "NVIDIA T1200 Laptop GPU"
+    ],
+    "1fdd": [
+      "NVIDIA GeForce GTX 1650"
+    ],
+    "1ff0": [
+      "NVIDIA T1000 8GB"
+    ],
+    "1ff2": [
+      "NVIDIA T400 4GB",
+      "NVIDIA T400E"
+    ],
+    "1ff9": [
+      "Quadro T1000"
+    ],
+    "20b0": [
+      "NVIDIA A100-PG509-200",
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "20b3": [
+      "NVIDIA A100-SXM-64GB"
+    ],
+    "20b5": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "20b7": [
+      "NVIDIA A30"
+    ],
+    "20bd": [
+      "NVIDIA A800-SXM4-40GB"
+    ],
+    "20f1": [
+      "NVIDIA A100-PCIE-40GB"
+    ],
+    "20f3": [
+      "NVIDIA A800-SXM4-80GB"
+    ],
+    "20f5": [
+      "NVIDIA A800 80GB PCIe",
+      "NVIDIA A800 80GB PCIe LC"
+    ],
+    "20f6": [
+      "NVIDIA A800 40GB Active"
+    ],
+    "2182": [
+      "NVIDIA GeForce GTX 1660 Ti"
+    ],
+    "2184": [
+      "NVIDIA GeForce GTX 1660"
+    ],
+    "2187": [
+      "NVIDIA GeForce GTX 1650 SUPER"
+    ],
+    "2188": [
+      "NVIDIA GeForce GTX 1650"
+    ],
+    "2191": [
+      "NVIDIA GeForce GTX 1660 Ti",
+      "NVIDIA GeForce GTX 1660 Ti with Max-Q Design"
+    ],
+    "2192": [
+      "NVIDIA GeForce GTX 1650 Ti"
+    ],
+    "21c4": [
+      "NVIDIA GeForce GTX 1660 SUPER"
+    ],
+    "21d1": [
+      "NVIDIA GeForce GTX 1660 Ti"
+    ],
+    "2203": [
+      "NVIDIA GeForce RTX 3090 Ti"
+    ],
+    "2204": [
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "2206": [
+      "NVIDIA GeForce RTX 3080"
+    ],
+    "2207": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "2208": [
+      "NVIDIA GeForce RTX 3080 Ti"
+    ],
+    "220a": [
+      "NVIDIA GeForce RTX 3080"
+    ],
+    "2216": [
+      "NVIDIA GeForce RTX 3080"
+    ],
+    "2230": [
+      "NVIDIA RTX A6000"
+    ],
+    "2231": [
+      "NVIDIA RTX A5000"
+    ],
+    "2232": [
+      "NVIDIA RTX A4500"
+    ],
+    "2233": [
+      "NVIDIA RTX A5500"
+    ],
+    "2235": [
+      "NVIDIA A40"
+    ],
+    "2236": [
+      "NVIDIA A10"
+    ],
+    "2237": [
+      "NVIDIA A10G"
+    ],
+    "2238": [
+      "NVIDIA A10M"
+    ],
+    "2414": [
+      "NVIDIA GeForce RTX 3060 Ti"
+    ],
+    "2420": [
+      "NVIDIA GeForce RTX 3080 Ti Laptop GPU"
+    ],
+    "2438": [
+      "NVIDIA RTX A5500 Laptop GPU"
+    ],
+    "2460": [
+      "NVIDIA GeForce RTX 3080 Ti Laptop GPU"
+    ],
+    "2482": [
+      "NVIDIA GeForce RTX 3070 Ti"
+    ],
+    "2484": [
+      "NVIDIA GeForce RTX 3070"
+    ],
+    "2486": [
+      "NVIDIA GeForce RTX 3060 Ti"
+    ],
+    "2487": [
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "2488": [
+      "NVIDIA GeForce RTX 3070"
+    ],
+    "2489": [
+      "NVIDIA GeForce RTX 3060 Ti"
+    ],
+    "249c": [
+      "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "NVIDIA GeForce RTX 3080 Laptop GPU"
+    ],
+    "249d": [
+      "NVIDIA GeForce RTX 3070 Laptop GPU"
+    ],
+    "24a0": [
+      "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "NVIDIA GeForce RTX 3070 Ti Laptop GPU"
+    ],
+    "24b0": [
+      "NVIDIA RTX A4000"
+    ],
+    "24b1": [
+      "NVIDIA RTX A4000H"
+    ],
+    "24b6": [
+      "NVIDIA RTX A5000 Laptop GPU"
+    ],
+    "24b7": [
+      "NVIDIA RTX A4000 Laptop GPU"
+    ],
+    "24b8": [
+      "NVIDIA RTX A3000 Laptop GPU"
+    ],
+    "24b9": [
+      "NVIDIA RTX A3000 12GB Laptop GPU"
+    ],
+    "24ba": [
+      "NVIDIA RTX A4500 Laptop GPU"
+    ],
+    "24bb": [
+      "NVIDIA RTX A3000 12GB Laptop GPU"
+    ],
+    "24c7": [
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "24c9": [
+      "NVIDIA GeForce RTX 3060 Ti"
+    ],
+    "24dc": [
+      "NVIDIA GeForce RTX 3080 Laptop GPU"
+    ],
+    "24dd": [
+      "NVIDIA GeForce RTX 3070 Laptop GPU"
+    ],
+    "24e0": [
+      "NVIDIA GeForce RTX 3070 Ti Laptop GPU"
+    ],
+    "24fa": [
+      "NVIDIA RTX A4500 Embedded GPU"
+    ],
+    "2503": [
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "2504": [
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "2507": [
+      "NVIDIA GeForce RTX 3050"
+    ],
+    "2508": [
+      "NVIDIA GeForce RTX 3050 OEM"
+    ],
+    "2520": [
+      "NVIDIA GeForce RTX 3060 Laptop GPU"
+    ],
+    "2521": [
+      "NVIDIA GeForce RTX 3060 Laptop GPU"
+    ],
+    "2523": [
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    ],
+    "2531": [
+      "NVIDIA RTX A2000"
+    ],
+    "2544": [
+      "NVIDIA GeForce RTX 3060"
+    ],
+    "2560": [
+      "NVIDIA GeForce RTX 3060 Laptop GPU"
+    ],
+    "2563": [
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    ],
+    "2571": [
+      "NVIDIA RTX A2000 12GB"
+    ],
+    "2582": [
+      "NVIDIA GeForce RTX 3050"
+    ],
+    "2584": [
+      "NVIDIA GeForce RTX 3050"
+    ],
+    "25a0": [
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "NVIDIA GeForce RTX 3050Ti Laptop GPU",
+      "NVIDIA GeForce RTX 3060 Laptop GPU"
+    ],
+    "25a2": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "NVIDIA GeForce RTX 3060 Laptop GPU"
+    ],
+    "25a5": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU"
+    ],
+    "25a6": [
+      "NVIDIA GeForce MX570"
+    ],
+    "25a7": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "25a9": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "25aa": [
+      "NVIDIA GeForce MX570 A"
+    ],
+    "25ab": [
+      "NVIDIA GeForce RTX 3050 4GB Laptop GPU"
+    ],
+    "25ac": [
+      "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+    ],
+    "25ad": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "25b0": [
+      "NVIDIA RTX A1000"
+    ],
+    "25b2": [
+      "NVIDIA RTX A400"
+    ],
+    "25b6": [
+      "NVIDIA A16",
+      "NVIDIA A2"
+    ],
+    "25b8": [
+      "NVIDIA RTX A2000 Laptop GPU"
+    ],
+    "25b9": [
+      "NVIDIA RTX A1000 Laptop GPU"
+    ],
+    "25ba": [
+      "NVIDIA RTX A2000 8GB Laptop GPU"
+    ],
+    "25bb": [
+      "NVIDIA RTX A500 Laptop GPU"
+    ],
+    "25bc": [
+      "NVIDIA RTX A1000 6GB Laptop GPU"
+    ],
+    "25bd": [
+      "NVIDIA RTX A500 Laptop GPU"
+    ],
+    "25e0": [
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    ],
+    "25e2": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU"
+    ],
+    "25e5": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU"
+    ],
+    "25ec": [
+      "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+    ],
+    "25ed": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "25f9": [
+      "NVIDIA RTX A1000 Embedded GPU"
+    ],
+    "25fa": [
+      "NVIDIA RTX A2000 Embedded GPU"
+    ],
+    "25fb": [
+      "NVIDIA RTX A500 Embedded GPU"
+    ],
+    "2684": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "2685": [
+      "NVIDIA GeForce RTX 4090 D"
+    ],
+    "2689": [
+      "NVIDIA GeForce RTX 4070 Ti SUPER"
+    ],
+    "26b1": [
+      "NVIDIA RTX 6000 Ada Generation"
+    ],
+    "26b2": [
+      "NVIDIA RTX 5000 Ada Generation"
+    ],
+    "26b3": [
+      "NVIDIA RTX 5880 Ada Generation"
+    ],
+    "26b5": [
+      "NVIDIA L40"
+    ],
+    "26b9": [
+      "NVIDIA L40S"
+    ],
+    "26ba": [
+      "NVIDIA L20"
+    ],
+    "2702": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "2704": [
+      "NVIDIA GeForce RTX 4080"
+    ],
+    "2705": [
+      "NVIDIA GeForce RTX 4070 Ti SUPER"
+    ],
+    "2709": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "2717": [
+      "NVIDIA GeForce RTX 4090 Laptop GPU"
+    ],
+    "2730": [
+      "NVIDIA RTX 5000 Ada Generation Laptop GPU"
+    ],
+    "2757": [
+      "NVIDIA GeForce RTX 4090 Laptop GPU"
+    ],
+    "2770": [
+      "NVIDIA RTX 5000 Ada Generation Embedded GPU"
+    ],
+    "2782": [
+      "NVIDIA GeForce RTX 4070 Ti"
+    ],
+    "2783": [
+      "NVIDIA GeForce RTX 4070 SUPER"
+    ],
+    "2786": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "2788": [
+      "NVIDIA GeForce RTX 4060 Ti"
+    ],
+    "27a0": [
+      "NVIDIA GeForce RTX 4080 Laptop GPU"
+    ],
+    "27b0": [
+      "NVIDIA RTX 4000 SFF Ada Generation"
+    ],
+    "27b1": [
+      "NVIDIA RTX 4500 Ada Generation"
+    ],
+    "27b2": [
+      "NVIDIA RTX 4000 Ada Generation"
+    ],
+    "27b6": [
+      "NVIDIA L2"
+    ],
+    "27b8": [
+      "NVIDIA L4"
+    ],
+    "27ba": [
+      "NVIDIA RTX 4000 Ada Generation Laptop GPU"
+    ],
+    "27bb": [
+      "NVIDIA RTX 3500 Ada Generation Laptop GPU"
+    ],
+    "27e0": [
+      "NVIDIA GeForce RTX 4080 Laptop GPU"
+    ],
+    "27fb": [
+      "NVIDIA RTX 3500 Ada Generation Embedded GPU"
+    ],
+    "2803": [
+      "NVIDIA GeForce RTX 4060 Ti"
+    ],
+    "2805": [
+      "NVIDIA GeForce RTX 4060 Ti"
+    ],
+    "2808": [
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "2820": [
+      "NVIDIA GeForce RTX 4070 Laptop GPU"
+    ],
+    "2822": [
+      "NVIDIA GeForce RTX 3050 A Laptop GPU"
+    ],
+    "2838": [
+      "NVIDIA RTX 3000 Ada Generation Laptop GPU"
+    ],
+    "2860": [
+      "NVIDIA GeForce RTX 4070 Laptop GPU"
+    ],
+    "2882": [
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "28a0": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ],
+    "28a1": [
+      "NVIDIA GeForce RTX 4050 Laptop GPU"
+    ],
+    "28a3": [
+      "NVIDIA GeForce RTX 3050 A Laptop GPU"
+    ],
+    "28b0": [
+      "NVIDIA RTX 2000 Ada Generation",
+      "NVIDIA RTX 2000E Ada Generation"
+    ],
+    "28b8": [
+      "NVIDIA RTX 2000 Ada Generation Laptop GPU"
+    ],
+    "28b9": [
+      "NVIDIA RTX 1000 Ada Generation Laptop GPU"
+    ],
+    "28ba": [
+      "NVIDIA RTX 500 Ada Generation Laptop GPU"
+    ],
+    "28bb": [
+      "NVIDIA RTX 500 Ada Generation Laptop GPU"
+    ],
+    "28e0": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ],
+    "28e1": [
+      "NVIDIA GeForce RTX 4050 Laptop GPU"
+    ],
+    "28e3": [
+      "NVIDIA GeForce RTX 3050 A Laptop GPU"
+    ],
+    "28f8": [
+      "NVIDIA RTX 2000 Ada Generation Embedded GPU"
+    ]
+  }
+}
