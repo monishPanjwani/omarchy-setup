@@ -6,7 +6,6 @@ hl.unbind("ESCAPE")
 
 o.rebind("SUPER + SPACE", "Omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
 o.rebind("ALT + SPACE", "Omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
-o.rebind("SUPER + ALT + SPACE", "Omacast apps / launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
 o.rebind("SUPER + E", "Omacast emoji", hl.dsp.global("omacast:emoji"), { submap_universal = true })
 o.rebind("SUPER + CTRL + E", "Omacast emoji", hl.dsp.global("omacast:emoji"), { submap_universal = true })
 -- Keep Super+V available for pasting into Omacast while its submap is active.
@@ -34,3 +33,20 @@ menu("SUPER + ESCAPE", "system menu", "omarchy:system")
 hl.define_submap("omacast", function()
   hl.bind("SUPER + F24", hl.dsp.no_op())
 end)
+
+-- Original Omarchy interfaces remain available alongside the Omacast defaults.
+-- These dispatch to the installed shell, so package updates supply the UI.
+-- Alt adds a stock-interface fallback; Shift avoids occupied combinations.
+-- All are universal so they also work while Omacast's submap is active.
+o.rebind("SUPER + ALT + SPACE", "Omarchy original launcher", { menu = "root" }, { submap_universal = true })
+o.bind("SUPER + SHIFT + ALT + SPACE", "Omarchy original apps", "omarchy-shell omarchy.dock apps", { submap_universal = true })
+o.bind("SUPER + ALT + E", "Omarchy original emoji", { panel = "omarchy.emojis" }, { submap_universal = true })
+o.bind("SUPER + ALT + V", "Omarchy original clipboard", { panel = "omarchy.clipboard" }, { submap_universal = true })
+o.bind("SUPER + CTRL + ALT + SPACE", "Omarchy original wallpaper", { menu = "background" }, { submap_universal = true })
+o.bind("SUPER + SHIFT + CTRL + ALT + SPACE", "Omarchy original themes", { menu = "theme" }, { submap_universal = true })
+o.bind("SUPER + CTRL + ALT + H", "Omarchy original hardware", { menu = "hardware" }, { submap_universal = true })
+o.bind("SUPER + SHIFT + CTRL + ALT + C", "Omarchy original capture", { menu = "capture" }, { submap_universal = true })
+o.bind("SUPER + CTRL + ALT + O", "Omarchy original toggles", { menu = "toggle" }, { submap_universal = true })
+o.bind("SUPER + CTRL + ALT + S", "Omarchy original share", { menu = "share" }, { submap_universal = true })
+o.bind("SUPER + SHIFT + CTRL + ALT + R", "Omarchy original set reminder", { menu = "reminder-set" }, { submap_universal = true })
+o.bind("SUPER + ALT + ESCAPE", "Omarchy original system", { menu = "system" }, { submap_universal = true })

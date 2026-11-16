@@ -6,7 +6,7 @@ Omacast is the default launcher. Its source and license are bundled for offline 
 
 | Shortcut | Action |
 |---|---|
-| Super+Space / Alt+Space / Super+Alt+Space | Omacast launcher |
+| Super+Space / Alt+Space | Omacast launcher |
 | Super+E / Super+Ctrl+E | Omacast emoji |
 | Super+V / Super+Ctrl+V | Omacast clipboard |
 | Super+Ctrl+Shift+Space | Omacast themes |
@@ -16,6 +16,22 @@ Omacast is the default launcher. Its source and license are bundled for offline 
 | Super+Escape | Omacast system menu |
 
 Super+E replaces Files; Super+Shift+E still opens Files in the current directory. Super+Ctrl+T remains btop. Audio, network, Bluetooth, display and power-profile controls retain their native panels. Wallpaper selection uses Omarchy's image picker through Omacast's Background action. Superwhisper/dictation shortcuts are disabled. Omacast's navigation submap enables its built-in Super+J/K, paste, and clear-search shortcuts.
+
+Original Omarchy interfaces are available through these fallback shortcuts. They call the installed stock shell directly, so its UI reflects installed Omarchy updates and works without the Omacast plugin. These shortcuts also work while Omacast is open.
+
+| Shortcut | Original Omarchy interface |
+|---|---|
+| Super+Alt+Space | Launcher |
+| Super+Shift+Alt+Space | Apps grid |
+| Super+Alt+E / V | Emoji / clipboard |
+| Super+Ctrl+Alt+Space | Wallpaper picker |
+| Super+Ctrl+Shift+Alt+Space | Themes |
+| Super+Ctrl+Alt+H / O / S | Hardware / toggles / share |
+| Super+Ctrl+Shift+Alt+C | Capture |
+| Super+Ctrl+Shift+Alt+R | Set reminder |
+| Super+Alt+Escape | System menu |
+
+Capture and reminder fallbacks include Shift to preserve Super+Ctrl+Alt+C (screenshot) and Super+Ctrl+Alt+R (show reminders). World clock remains on Super+Ctrl+Alt+E. The original audio, Bluetooth, network, display and power-profile panel keys are unchanged.
 
 **The installer is self-contained.** `omarchy-my-setup.py` embeds the theme, wallpapers, plugins, and maintenance sources. It does not require the original `~/Work`, a `custom-theme.tar.gz` file, or an existing wallpaper directory. Missing apps and editor extensions still need internet access.
 
