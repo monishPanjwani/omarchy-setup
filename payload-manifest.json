@@ -76,8 +76,8 @@
     "sha256": "24aa90afc2de0b8c3c9df22e8b9c90e942ff3e57b29af477405bad7edf275a29"
   },
   "maintenance/build.py": {
-    "bytes": 9765,
-    "sha256": "b87b4e1fbd27526adfa34b546d146a96400bbff47e18b804c7e64f0871ca13c8"
+    "bytes": 9791,
+    "sha256": "3f46e1421459ae0ef9d45de6f56014ad74b84936625010ecc55d90cf1748940e"
   },
   "maintenance/installer.py": {
     "bytes": 32841,
@@ -1204,8 +1204,8 @@
     "sha256": "bba53f8fe9d5e7b69bf620975ef02d3d0cac976eaa14d95c9064e7541ef3b178"
   },
   "profiles.json": {
-    "bytes": 3029,
-    "sha256": "95aaa37d8139b3cc5e9ebcda499eefe620f9f0873ea0a21d48e1d0c8f95c3e57"
+    "bytes": 3069,
+    "sha256": "2083c13d512b0d0415d3a0ea154dd869bae69f4a200e3563356d4c3fa6dbae01"
   },
   "shell.json": {
     "bytes": 2548,

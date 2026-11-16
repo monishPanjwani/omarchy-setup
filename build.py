@@ -140,7 +140,7 @@ def main():
             ext_path = folder / 'extensions.json'
             exts = json.loads(ext_path.read_text()) if ext_path.exists() else []
             source = jsonc((folder / 'settings.json').read_text()) if (folder / 'settings.json').exists() else settings
-            allowed = set(settings) | {'editor.formatOnSave', 'editor.minimap.enabled', 'editor.fontFamily',
+            allowed = set(settings) | {'chat.disableAIFeatures', 'editor.formatOnSave', 'editor.minimap.enabled', 'editor.fontFamily',
                 'editor.fontLigatures', 'editor.tabSize', 'files.autoSave', 'editor.wordWrap', 'editor.cursorBlinking',
                 'explorer.confirmDelete', 'explorer.confirmDragAndDrop', 'code-runner.runInTerminal', 'terminal.integrated.focusAfterRun'}
             curated = {k: v for k, v in source.items() if k in allowed and isinstance(v, (str, bool, int, float))}

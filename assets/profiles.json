@@ -16,7 +16,8 @@
       "editor.tabSize": 2,
       "window.openFoldersInNewWindow": "on",
       "workbench.iconTheme": "material-icon-theme",
-      "workbench.colorTheme": "Ayu Dark"
+      "workbench.colorTheme": "Ayu Dark",
+      "chat.disableAIFeatures": false
     },
     "extensions": [
       "christian-kohler.npm-intellisense",
