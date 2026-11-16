@@ -12,8 +12,8 @@
     "sha256": "916f118d148c5fe32319c918bccb6778a7bbafcf5ab8b7a91d23214549834b25"
   },
   "bindings.lua": {
-    "bytes": 3947,
-    "sha256": "dfadc2203a233ac16b49877f5672306eca8c21340a04714262b265422edf6aa2"
+    "bytes": 3949,
+    "sha256": "00b19a2f90cd1d466ccc760951ddc49f75779ca4184830752ee97dae197a0e14"
   },
   "editor-settings.json": {
     "bytes": 373,
@@ -68,12 +68,12 @@
     "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
   },
   "maintenance/README.md": {
-    "bytes": 7390,
-    "sha256": "eeb6b889c91767cc64d8bd1ea831f86b8230fc40dbc37e73d32188d1396f7fda"
+    "bytes": 7631,
+    "sha256": "ce7752ee656e2cad5c20fdd079c86a6118bf261217ad2886aec3ce252867d76f"
   },
   "maintenance/SETUP.md": {
-    "bytes": 9984,
-    "sha256": "496d4dda038c755f2b3d699ab5bbb03967cbeac08d5f67a8995c3e073cec1ab1"
+    "bytes": 10097,
+    "sha256": "24aa90afc2de0b8c3c9df22e8b9c90e942ff3e57b29af477405bad7edf275a29"
   },
   "maintenance/build.py": {
     "bytes": 9765,
@@ -104,8 +104,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "omacast.lua": {
-    "bytes": 3857,
-    "sha256": "5600c2335e3ea9fecb9940803d062df848db1537a2f67f4a748324182da6b7ac"
+    "bytes": 3981,
+    "sha256": "29fbbd422dae6d76ff53ff365f014498b84a82ff003af805cec59edecaee1a08"
   },
   "omacast/.actrc": {
     "bytes": 60,

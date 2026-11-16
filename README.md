@@ -7,7 +7,8 @@ Omacast is the default launcher. Its source and license are bundled for offline 
 | Shortcut | Action |
 |---|---|
 | Super+Space / Alt+Space | Omacast launcher |
-| Super+E / Super+Ctrl+E | Omacast emoji |
+| Super+E / Super+Shift+E | Files / Files in current directory |
+| Super+Ctrl+E | Omacast emoji |
 | Super+V / Super+Ctrl+V | Omacast clipboard |
 | Super+Ctrl+Shift+Space | Omacast themes |
 | Super+Ctrl+Space | Wallpaper picker through Omacast |
@@ -15,7 +16,7 @@ Omacast is the default launcher. Its source and license are bundled for offline 
 | Super+Ctrl+C / O / S / R | Omacast capture / toggle / share / reminder menus |
 | Super+Escape | Omacast system menu |
 
-Super+E replaces Files; Super+Shift+E still opens Files in the current directory. Super+Ctrl+T remains btop. Audio, network, Bluetooth, display and power-profile controls retain their native panels. Wallpaper selection uses Omarchy's image picker through Omacast's Background action. Superwhisper/dictation shortcuts are disabled. Omacast's navigation submap enables its built-in Super+J/K, paste, and clear-search shortcuts.
+Personal actions in `bindings.lua` are authoritative; ask before overriding them. Super+E opens Files and Super+Shift+E opens Files in the current directory without also launching Email. Super+V is an explicitly approved exception: it opens Omacast clipboard history. Super+Ctrl+T remains btop. Audio, network, Bluetooth, display and power-profile controls retain their native panels. Wallpaper selection uses Omarchy's image picker through Omacast's Background action. Superwhisper/dictation shortcuts are disabled. Omacast's navigation submap enables its built-in Super+J/K, paste, and clear-search shortcuts.
 
 Original Omarchy interfaces are available through these fallback shortcuts. They call the installed stock shell directly, so its UI reflects installed Omarchy updates and works without the Omacast plugin. These shortcuts also work while Omacast is open.
 

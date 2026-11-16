@@ -1,4 +1,6 @@
 -- Omacast is the default launcher and menu entry point.
+-- Respect personal actions in bindings.lua; ask before overriding custom keys.
+-- Super+V is an explicitly approved exception for Omacast clipboard history.
 -- Disable dictation shortcuts and Superwhisper's remaining shortcuts.
 hl.unbind("ALT + Alt_R")
 hl.unbind("CTRL + ALT + SPACE")
@@ -6,7 +8,7 @@ hl.unbind("ESCAPE")
 
 o.rebind("SUPER + SPACE", "Omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
 o.rebind("ALT + SPACE", "Omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
-o.rebind("SUPER + E", "Omacast emoji", hl.dsp.global("omacast:emoji"), { submap_universal = true })
+-- Super+E belongs to the personal Files binding in bindings.lua.
 o.rebind("SUPER + CTRL + E", "Omacast emoji", hl.dsp.global("omacast:emoji"), { submap_universal = true })
 -- Keep Super+V available for pasting into Omacast while its submap is active.
 o.rebind("SUPER + V", "Omacast clipboard history", hl.dsp.global("omacast:clipboard"))

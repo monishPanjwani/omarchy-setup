@@ -22,7 +22,7 @@ o.bind("SUPER + SHIFT + B", "Private Browser", "omarchy launch browser --private
 hl.unbind("SUPER + SHIFT + F")
 hl.unbind("SUPER + SHIFT + ALT + F")
 o.bind("SUPER + E", "File manager", "omarchy launch nautilus")
-o.bind("SUPER + SHIFT + E", "File manager (cwd)", "omarchy launch nautilus cwd")
+o.rebind("SUPER + SHIFT + E", "File manager (cwd)", "omarchy launch nautilus cwd")
 
 --Code
 hl.unbind("SUPER + C")
