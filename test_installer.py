@@ -82,6 +82,7 @@ class SetupTests(unittest.TestCase):
             home = Path(tmp) / 'Other User'
             config = home / '.config'
             (config / 'hypr').mkdir(parents=True)
+            (config / 'hypr/hyprland.lua').write_text('-- existing user config\nrequire("hypr.bindings")\n')
             (config / 'hypr/bindings.lua').write_text('-- previous bindings\n')
             (config / 'hypr/monitors.lua').write_text('-- existing monitor rules\n')
             (config / 'kitty').mkdir()
@@ -90,7 +91,10 @@ class SetupTests(unittest.TestCase):
             (config / 'omarchy/plugins/another.osd/manifest.json').write_text(json.dumps({
                 'id': 'another.osd', 'omarchy': {'clonedFrom': 'omarchy.osd'}}))
             (config / 'omarchy/shell.json').write_text(json.dumps({
-                'version': 1, 'someOtherSetting': 42, 'plugins': [{'id': 'my.widget'}]}))
+                'version': 1, 'someOtherSetting': 42, 'plugins': [{'id': 'my.widget'}],
+                'disabledPlugins': [m.OMACAST_ID]}))
+            (config / 'superwhisper').mkdir()
+            (config / 'superwhisper/shortcuts.lua').write_text('-- previous dictation shortcuts\n')
             (config / 'omarchy/themes/custom').mkdir(parents=True)
             (config / 'omarchy/themes/custom/old.txt').write_text('previous theme')
             (config / 'mise').mkdir()
@@ -105,6 +109,14 @@ class SetupTests(unittest.TestCase):
             self.assertIn({'id': 'my.widget'}, state['plugins'])
             self.assertIn('another.osd', state['disabledPlugins'])
             self.assertIn({'id': m.OSD_ID}, state['plugins'])
+            self.assertIn({'id': m.OMACAST_ID}, state['plugins'])
+            self.assertNotIn(m.OMACAST_ID, state['disabledPlugins'])
+            self.assertTrue((home / '.local/bin/omacast').is_symlink())
+            self.assertTrue((home / '.local/bin/omacast').resolve().is_file())
+            self.assertTrue((config / 'omarchy/plugins' / m.OMACAST_ID / 'LICENSE').is_file())
+            self.assertIn('require("hypr.bindings")', (config / 'hypr/hyprland.lua').read_text())
+            self.assertEqual((config / 'hypr/hyprland.lua').read_text().count('require("hypr.omacast")'), 1)
+            self.assertNotIn('/home/monish', (config / 'hypr/omacast.lua').read_text())
             self.assertTrue((config / 'omarchy/themes/custom/backgrounds').is_symlink())
             self.assertEqual((config / 'omarchy/themes/custom/backgrounds').resolve(), home / 'data/wallpaper')
             self.assertNotIn('/home/monish', (config / 'hypr/bindings.lua').read_text())
@@ -114,7 +126,7 @@ class SetupTests(unittest.TestCase):
             self.assertIn('java = "latest"', mise)
             self.assertIn('node = "22"', mise)
             self.assertIn('jobs = 2', mise)
-            before = {f: (config / f).read_bytes() for f in ['hypr/bindings.lua','hypr/monitors.lua','omarchy/shell.json','kitty/kitty.conf','mise/config.toml']}
+            before = {f: (config / f).read_bytes() for f in ['hypr/bindings.lua','hypr/monitors.lua','hypr/hyprland.lua','hypr/omacast.lua','superwhisper/shortcuts.lua','omarchy/shell.json','kitty/kitty.conf','mise/config.toml']}
             second = m.Installer(options(), home, self.files)
             second.monitors = obj.monitors
             second.install_files()
@@ -127,6 +139,11 @@ class SetupTests(unittest.TestCase):
             self.assertEqual((config / 'hypr/bindings.lua').read_text(), '-- previous bindings\n')
             self.assertEqual((config / 'omarchy/themes/custom/old.txt').read_text(), 'previous theme')
             self.assertFalse((config / 'omarchy/plugins/mysetup.osd').exists())
+            self.assertFalse((config / 'omarchy/plugins' / m.OMACAST_ID).exists())
+            self.assertFalse((home / '.local/bin/omacast').is_symlink())
+            self.assertFalse((config / 'hypr/omacast.lua').exists())
+            self.assertEqual((config / 'hypr/hyprland.lua').read_text(), '-- existing user config\nrequire("hypr.bindings")\n')
+            self.assertEqual((config / 'superwhisper/shortcuts.lua').read_text(), '-- previous dictation shortcuts\n')
             self.assertFalse((home / 'data/wallpaper/dark-abstract.png').exists())
 
     def test_editor_jsonc_and_existing_profile_import(self):
@@ -256,6 +273,8 @@ class SetupTests(unittest.TestCase):
             home = Path(tmp) / 'fresh-user'
             self.assertFalse((home / 'Work').exists())
             self.assertFalse((home / 'data').exists())
+            (home / '.config/hypr').mkdir(parents=True)
+            (home / '.config/hypr/hyprland.lua').write_text('-- default Omarchy config\nrequire("hypr.bindings")\n')
             obj = m.Installer(options(), home, self.files)
             obj.install_files()
             theme = home / '.config/omarchy/themes/custom'

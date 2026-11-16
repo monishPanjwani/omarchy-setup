@@ -22,6 +22,7 @@ APPS = ['brave-origin-bin', 'visual-studio-code-bin', 'intellij-idea-oss',
         'tailscale']
 TOOLS = ['node', 'gh', 'uv', 'codex', 'antigravity-cli', 'opencode', 'java']
 AUDIO_ID, OSD_ID = 'mysetup.audio', 'mysetup.osd'
+OMACAST_ID = 'typecraft.omacast'
 
 
 def payload_files():
@@ -235,6 +236,7 @@ class Installer:
         # background picker, number workspaces, and ordinary/precise volume keys.
         self.write(self.config / 'hypr/bindings.lua', source)
         self.write(self.config / 'hypr/input.lua', self.read('input.lua'))
+        self.install_omacast()
         monitor_path = self.config / 'hypr/monitors.lua'
         previous = monitor_path.read_text() if monitor_path.exists() else ''
         self.write(monitor_path, managed_block(previous, 'monitors', monitor_text(self.monitors)))
@@ -273,7 +275,7 @@ class Installer:
                 if widget['id'] == 'monish.audio':
                     widget['id'] = AUDIO_ID
         plugins = state.get('plugins', [])
-        state['plugins'] = [p for p in plugins if (p.get('id') if isinstance(p, dict) else p) not in ['monish.osd', OSD_ID]] + [{'id': OSD_ID}]
+        state['plugins'] = [p for p in plugins if (p.get('id') if isinstance(p, dict) else p) not in ['monish.osd', OSD_ID, OMACAST_ID]] + [{'id': OSD_ID}, {'id': OMACAST_ID}]
         disabled = set(state.get('disabledPlugins', []))
         disabled.add('omarchy.osd')
         for manifest in (self.config / 'omarchy/plugins').glob('*/manifest.json'):
@@ -282,11 +284,32 @@ class Installer:
                 disabled.add(data['id'])
         disabled.discard(OSD_ID)
         disabled.discard(AUDIO_ID)
+        disabled.discard(OMACAST_ID)
         state['disabledPlugins'] = sorted(disabled)
         state['cloneSourceRestores'] = list(dict.fromkeys(state.get('cloneSourceRestores', []) + [OSD_ID]))
         self.write(shell_path, json.dumps(state, indent=2) + '\n')
         launcher = '[Desktop Entry]\nType=Application\nName=Tailscale\nExec=omarchy-launch-webapp "https://login.tailscale.com/admin/machines"\nIcon=tailscale\nTerminal=false\n'
         self.write(self.home / '.local/share/applications/Tailscale.desktop', launcher)
+
+    def install_omacast(self):
+        # Bundle the plugin source/license, never histories or account settings.
+        main = self.config / 'hypr/hyprland.lua'
+        if not main.is_file():
+            raise RuntimeError('Missing user hypr/hyprland.lua; start an Omarchy session first.')
+        previous = main.read_text()
+        previous = re.sub(r'(?m)^\s*require\([\"\']hypr\.omacast[\"\']\)\s*\n?', '', previous)
+        self.replace_tree(self.config / 'omarchy/plugins' / OMACAST_ID, 'omacast')
+        self.write(self.config / 'hypr/omacast.lua', self.read('omacast.lua'))
+        self.write(main, managed_block(previous, 'omacast', 'require("hypr.omacast")'))
+        self.write(self.config / 'superwhisper/shortcuts.lua',
+                   '-- Superwhisper keyboard integration disabled by personal setup.\n'
+                   '-- Omacast shortcuts live in ~/.config/hypr/omacast.lua.\n')
+        cli = self.home / '.local/bin/omacast'
+        self.backup(cli)
+        cli.parent.mkdir(parents=True, exist_ok=True)
+        if cli.exists() or cli.is_symlink():
+            cli.unlink()
+        cli.symlink_to(self.config / 'omarchy/plugins' / OMACAST_ID / 'bin/omacast')
 
     def setup_tools_and_editor(self):
         # Preserve other tool declarations in the supported global config file.
@@ -456,8 +479,9 @@ WantedBy=sleep.target
         self.run(['hyprctl', 'reload'])
         errors = self.run(['hyprctl', 'configerrors'], capture=True).stdout.strip()
         if errors:
-            # Restore all three compositor configs before leaving a broken desktop behind.
-            for rel in ['hypr/bindings.lua', 'hypr/input.lua', 'hypr/monitors.lua']:
+            # Restore compositor configs and removed dictation integration together.
+            for rel in ['hypr/bindings.lua', 'hypr/input.lua', 'hypr/monitors.lua',
+                        'hypr/hyprland.lua', 'hypr/omacast.lua', 'superwhisper/shortcuts.lua']:
                 restore_one(str(self.config / rel), self.saved[str(self.config / rel)], self.backup_dir)
             self.run(['hyprctl', 'reload'])
             self.run(['hyprctl', 'configerrors'], capture=True)
@@ -475,6 +499,7 @@ WantedBy=sleep.target
     def execute(self):
         self.preflight()
         self.note('Personal setup: Ayu theme + bundled wallpapers, bar, input, shortcuts, 150% audio, Outpost.')
+        self.note('Omacast: bundled plugin and CLI, default launcher, emoji, clipboard, theme, wallpaper and menu shortcuts; Superwhisper shortcuts disabled.')
         self.note('Apps: ' + ', '.join(APPS) + '; mise tools: ' + ', '.join(TOOLS))
         self.note('VS Code profiles: NodeJs, FrontEnd, Python, with curated settings and their extension lists.')
         self.note('Hardware: automatic matching only. Proprietary NVIDIA 580 preference: ' + str(self.args.nvidia_580 and not self.args.skip_hardware and not self.args.skip_packages))

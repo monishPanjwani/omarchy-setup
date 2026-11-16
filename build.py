@@ -123,6 +123,8 @@ def main():
         tree('skill', home / '.codex/skills/omarchy')
         for name in ['bindings.lua', 'input.lua']:
             add(name, home / '.config/hypr' / name)
+        add('omacast.lua', home / '.config/hypr/omacast.lua')
+        tree('omacast', home / '.config/omarchy/plugins/typecraft.omacast')
         add('shell.json', home / '.config/omarchy/shell.json')
         add('volume', home / '.config/omarchy/scripts/volume-150')
         for name in [key for key in assets if key.startswith('hardware/etc/')]:

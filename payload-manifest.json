@@ -12,8 +12,8 @@
     "sha256": "916f118d148c5fe32319c918bccb6778a7bbafcf5ab8b7a91d23214549834b25"
   },
   "bindings.lua": {
-    "bytes": 3820,
-    "sha256": "614022954081b8bc0d777e6d2d690903b0145ae1efe1961e59f8ce13d73481bb"
+    "bytes": 3947,
+    "sha256": "dfadc2203a233ac16b49877f5672306eca8c21340a04714262b265422edf6aa2"
   },
   "editor-settings.json": {
     "bytes": 373,
@@ -68,20 +68,20 @@
     "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
   },
   "maintenance/README.md": {
-    "bytes": 5349,
-    "sha256": "56a2d47da74c6ae0331ed2b402d348db4161d5f8c647017388ad71aa54c21ffd"
+    "bytes": 6475,
+    "sha256": "8e0fe43ba59166dd45e8412906d6a64ea041a6de4e5f99c2dc21d669d39ab795"
   },
   "maintenance/SETUP.md": {
-    "bytes": 9101,
-    "sha256": "e1c8e9c0e0a77234bd88601a10ad7f572ef686d2d28deb0adaf55c288928f025"
+    "bytes": 9693,
+    "sha256": "44af0cefd3fd3ef9a35e3df7a69a9149a9d89e1c73feb03068d216cb8bebd071"
   },
   "maintenance/build.py": {
-    "bytes": 9627,
-    "sha256": "31bb8816ebb786165836d76fd8dd74718618e964aff1ad499a8b3a168e55cc6d"
+    "bytes": 9765,
+    "sha256": "b87b4e1fbd27526adfa34b546d146a96400bbff47e18b804c7e64f0871ca13c8"
   },
   "maintenance/installer.py": {
-    "bytes": 31274,
-    "sha256": "b7f892f41cf980f2ddc85ba0a17e76ab8769f13dd3d85f54f14bd47fe9b631c9"
+    "bytes": 32841,
+    "sha256": "905cdf6e965a1f1c124edad95b314ef9777451062a70a4b64890813307b41767"
   },
   "maintenance/nvidia-migration.sh": {
     "bytes": 4250,
@@ -92,8 +92,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "maintenance/test_installer.py": {
-    "bytes": 17714,
-    "sha256": "5cdea51c6a84c2c2cfbc80d96298185ed439788e7522b8a39435ec4c21071568"
+    "bytes": 19409,
+    "sha256": "3e9c4a1b7952cb4c723dfb1698cc281b7cc676a88fabe9b12297d1912da039e9"
   },
   "nvidia-migration.sh": {
     "bytes": 4250,
@@ -102,6 +102,542 @@
   "nvidia-supported.json": {
     "bytes": 22953,
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
+  },
+  "omacast.lua": {
+    "bytes": 2274,
+    "sha256": "e92d9323b19c63e73216be26523a33368a6128d1549aaeca5e2eb64d318ac1c7"
+  },
+  "omacast/.actrc": {
+    "bytes": 60,
+    "sha256": "961f2b330af62377ebff6e62c0e8c5d52d4eedc99e0b4f82af2fd842fba196e0"
+  },
+  "omacast/.github/workflows/ci.yml": {
+    "bytes": 1071,
+    "sha256": "9e9ff626ffc14f241db5e4acf917ec1ffbd7f4dbe1a9ff200c705a42086a80bb"
+  },
+  "omacast/.gitignore": {
+    "bytes": 502,
+    "sha256": "53c3348bdd60eb0995fd3878aa3937befe19c6490ee42d242b9e637aff90f655"
+  },
+  "omacast/AGENTS.md": {
+    "bytes": 199,
+    "sha256": "ddc9c4bd124940a19ad7a92932f30d4e2bcaf7caa8990796c670ad0b95216582"
+  },
+  "omacast/Backend.qml": {
+    "bytes": 46658,
+    "sha256": "0c1c44a62191ac08332bc12575757622f16ff4f138ad86fc58b91090b3a54721"
+  },
+  "omacast/CLAUDE.md": {
+    "bytes": 24647,
+    "sha256": "464715bc73d6874ddf4ba382fa817e4472c3fad97c06adcdaed17cfd95f68d0d"
+  },
+  "omacast/LICENSE": {
+    "bytes": 1091,
+    "sha256": "f0f705fbe2dc09e3c8a51659f6c5215170130b9cb485f09f73a74ae343f9f30e"
+  },
+  "omacast/Launcher.qml": {
+    "bytes": 4557,
+    "sha256": "3cc0e81a196ac1b086d9b80b26937cbe87b122551ba5f18189bd91f655c8da1e"
+  },
+  "omacast/README.md": {
+    "bytes": 20950,
+    "sha256": "f4e2a9af69a3b974f118010ab9578d15609d474214522442a226416156946b8d"
+  },
+  "omacast/SPEC.md": {
+    "bytes": 85557,
+    "sha256": "eccc54aee80969f33a2759255f13973356366b83825d34ea33e4e9e6d23b3426"
+  },
+  "omacast/bin/build-emoji": {
+    "bytes": 1612,
+    "sha256": "cb5365cffeb80f8e9f3f52b45f7612328fb90973f211d85d753b7de081622729"
+  },
+  "omacast/bin/build-search": {
+    "bytes": 819,
+    "sha256": "6e258c980cc22e6f67c1d8dedc467a13a1669151edb991f6efd8064bf64e1804"
+  },
+  "omacast/bin/omacast": {
+    "bytes": 14848,
+    "sha256": "9f0ef1cddaa04af6bea39021082ad3f36875d922e1cdf5cb9b5e3ed980308460"
+  },
+  "omacast/core/Calculator.js": {
+    "bytes": 66489,
+    "sha256": "6d41f0924f81e955f42cda6c14382bf7ac553a0f573a3f3126491af3ca744fe0"
+  },
+  "omacast/core/ClipboardHistory.js": {
+    "bytes": 12806,
+    "sha256": "06686b2841be82f68a7ac8f04e6d87105ff7afb5802b802f0952b28d1d890199"
+  },
+  "omacast/core/Emoji.js": {
+    "bytes": 8311,
+    "sha256": "50e4b2df1617948c772bb7c5d400c72066d277d47c68d251fdbf3a10f63fc9c3"
+  },
+  "omacast/core/FleaSearch.js": {
+    "bytes": 1938,
+    "sha256": "a3ce3d9fe2392eba023e060f9e8d6fb53c9f272761c600103b1977a47205611d"
+  },
+  "omacast/core/Frecency.js": {
+    "bytes": 1671,
+    "sha256": "51330a3fabf5b4edf79916fec931709cb9ca6202f952cba2b77747313f8d7ca6"
+  },
+  "omacast/core/Log.js": {
+    "bytes": 800,
+    "sha256": "916e3efdf3604eb821cc70199d74660b2cf6301c6eae46bf3f4f400ada9905bb"
+  },
+  "omacast/core/Migrate.js": {
+    "bytes": 2632,
+    "sha256": "1b24aacbde7d5f808fddf4a1f8f30c5aafdec1b71a9ca8541c63134b73472a25"
+  },
+  "omacast/core/OmarchyMenu.js": {
+    "bytes": 7741,
+    "sha256": "03569046513607abd132ae01b84f38d47ac04b9fc9770249d139b09e85955031"
+  },
+  "omacast/core/Paths.js": {
+    "bytes": 3774,
+    "sha256": "22be9b894ff67f60b13b89c4b4a67531d0a9eea851c4f614bd5b54abd4e9c99f"
+  },
+  "omacast/core/Ranker.js": {
+    "bytes": 18430,
+    "sha256": "878941f747acd8129f281cd26b36ad5ee29589ed67fd976e353a754295404357"
+  },
+  "omacast/core/RootSearch.js": {
+    "bytes": 23122,
+    "sha256": "673c537ebd4ca33fce2baf1c3c3562e6d48abbd4ddb0fce64ff61a2acd5c5d00"
+  },
+  "omacast/core/Rows.js": {
+    "bytes": 890,
+    "sha256": "4765b06b29b404068a5b19540238fda758587675f65b31cf25a627f988fb4043"
+  },
+  "omacast/core/Rpc.js": {
+    "bytes": 2890,
+    "sha256": "519f676601b88cc187e438267a4f4f4d04de6f5c11ee22fa1f91f8140c56fff1"
+  },
+  "omacast/core/Schema.js": {
+    "bytes": 5220,
+    "sha256": "60dd9776a1eb7d15bb2f864e882191219f0aa6f06260b062061651e410e53fb1"
+  },
+  "omacast/core/ScriptCommands.js": {
+    "bytes": 6406,
+    "sha256": "60981a712f4f494706ae7e1b7e961f96c722aad1f6dab05ce9aa87d7268e169d"
+  },
+  "omacast/core/Themes.js": {
+    "bytes": 2402,
+    "sha256": "04f3f1e384a231bf3335b1286681b8d37f782e217bbf5a7f9548bc30fe32cec6"
+  },
+  "omacast/data/emoji.json": {
+    "bytes": 60065,
+    "sha256": "2b7d77ec8addbca11e53464946eaaf0c282acb52315f9807e2c93aa16c4edbd4"
+  },
+  "omacast/docs/screenshots/actions.png": {
+    "bytes": 784744,
+    "sha256": "4f3311328fc133e1660af38d8604a354e9d6035b7ea837231883def1b91b88ef"
+  },
+  "omacast/docs/screenshots/fallbacks.png": {
+    "bytes": 700377,
+    "sha256": "aadc1abdd108c55962e28a1bae15bfe9c72d372170bfbd62926be8180b5e4ee0"
+  },
+  "omacast/docs/screenshots/hero.png": {
+    "bytes": 713958,
+    "sha256": "8bc6708af4da19ea3d5fb2b088d0eeeb43dcdef8ea8f95c1906178a09c25134f"
+  },
+  "omacast/docs/screenshots/search.png": {
+    "bytes": 768809,
+    "sha256": "430c5d98fcae416670a64bfc86a9c57506a36f73b1c842ead32fba6e89b9a49c"
+  },
+  "omacast/docs/screenshots/themes.png": {
+    "bytes": 1457676,
+    "sha256": "6924de16dabe6a823e4f8c48a40a4a4efeb3cf65f150bcc318248feef8551981"
+  },
+  "omacast/manifest.json": {
+    "bytes": 342,
+    "sha256": "6696afae147c5f31e5fe6bfcd4e336090b2f795bde6cf5213bacce57eaa531d3"
+  },
+  "omacast/preview.png": {
+    "bytes": 713958,
+    "sha256": "8bc6708af4da19ea3d5fb2b088d0eeeb43dcdef8ea8f95c1906178a09c25134f"
+  },
+  "omacast/reference/01-host-ipc.md": {
+    "bytes": 62267,
+    "sha256": "4fbd2c80e712ec9a62864978895409ab9ee3460b54cb61e917c97c971f10ced9"
+  },
+  "omacast/reference/02-backend.md": {
+    "bytes": 110845,
+    "sha256": "0ee6832b17c31e807ad4a191c60690489c29e712e5d0eb03078a0a709c790ba8"
+  },
+  "omacast/reference/03-extensions.md": {
+    "bytes": 71661,
+    "sha256": "72e924dde5dc6613751fe9685ebafd0f6f64d3e9d7648f37a01594eb6b0a4994"
+  },
+  "omacast/reference/04-frontend-features.md": {
+    "bytes": 125710,
+    "sha256": "be3422a8fba4bf4f0072450f19d41ad6c3b73bf1f36ae66977aa60f7cffc76aa"
+  },
+  "omacast/reference/05-data-config.md": {
+    "bytes": 65691,
+    "sha256": "725ca8e3934f5330922b90bc6db89cf49a4273fd1177b1c4d5d406f7212e2f75"
+  },
+  "omacast/reference/backend-methods-nonai.txt": {
+    "bytes": 12708,
+    "sha256": "f94b65f02641599e73619ff28fb8277ad75d49c04a1b714f6ea33e758535868d"
+  },
+  "omacast/reference/schema-nonai.sql": {
+    "bytes": 47718,
+    "sha256": "a70d9a45418e41ed4cf01057708312a753fb2dd4b0cb5114aa186e6577b4598d"
+  },
+  "omacast/search/Cargo.lock": {
+    "bytes": 2671,
+    "sha256": "79e1e9d531b1e2f9e11c2d151025650b2bdddc2bf576f56de34c83661ca3477b"
+  },
+  "omacast/search/Cargo.toml": {
+    "bytes": 213,
+    "sha256": "738547abe5215c0082ce47476da7da472db531616276d8254d0a3b84b0c99628"
+  },
+  "omacast/search/LICENSE": {
+    "bytes": 1059,
+    "sha256": "d2a2191fc6fa3fb43cd6dfe0a7b156ded8f4a5e23c498ef1111788c37ec4f0c4"
+  },
+  "omacast/search/PROVENANCE.md": {
+    "bytes": 4946,
+    "sha256": "b65b5e5bce7aa642e0cfdfaa41025cfb38763295dc59b96e5fb035408716fe67"
+  },
+  "omacast/search/src/backend/mod.rs": {
+    "bytes": 82,
+    "sha256": "18c8859aca943b092bc1c6826ddd1ff56941b3018526cc1aa1739154e109544e"
+  },
+  "omacast/search/src/backend/searchascii.rs": {
+    "bytes": 2326,
+    "sha256": "a923431abd51f8ed93ad463a895fe1db518771b07b1b196cc6fcfb7b987b8c4c"
+  },
+  "omacast/search/src/backend/searchbits.rs": {
+    "bytes": 834,
+    "sha256": "b7842ff21afbe14065556b82760b4c4185798cb1c8d41e01ed4f7d4896c2b027"
+  },
+  "omacast/search/src/backend/searchmatch.rs": {
+    "bytes": 9802,
+    "sha256": "6d27a8a03a307725776e852adc25aef47a7055242ac0295d62a83c0b19e34c82"
+  },
+  "omacast/search/src/backend/searchtypo.rs": {
+    "bytes": 10547,
+    "sha256": "9edefcf793c1f02e6513c776e59103d4f84e41e6c46d198c591395a5b781470e"
+  },
+  "omacast/search/src/engine.rs": {
+    "bytes": 11311,
+    "sha256": "d972dfd535c2fdbfeae7be21b973d1c8137814ee3315175f717333217d9d86bc"
+  },
+  "omacast/search/src/main.rs": {
+    "bytes": 549,
+    "sha256": "0b9ca406947503acf6b830417f1b445dde92ef2997b18631f7ed6b95acdf3829"
+  },
+  "omacast/search/src/protocol.rs": {
+    "bytes": 5562,
+    "sha256": "cdda59e0c73fa56ad70418444ac37c82d2273f5147ad57aa0d8e75464e1c7d69"
+  },
+  "omacast/search/tests/protocol.rs": {
+    "bytes": 10451,
+    "sha256": "adf4c8498aa18a568a3d7c15ff841a4625bf8b9a2a0725b68804d48e5ec7f959"
+  },
+  "omacast/services/AppFocuser.qml": {
+    "bytes": 3482,
+    "sha256": "e46592d88794ca0bb311675e5347066672af7cf1254ec4a591a18c5cc5c60d4f"
+  },
+  "omacast/services/CalculatorData.qml": {
+    "bytes": 4516,
+    "sha256": "3bdd587f2a9f432562b81835edbc5c03d374bf2ff5b8ca0d82cf5f904c71f213"
+  },
+  "omacast/services/ClipboardWatcher.qml": {
+    "bytes": 4345,
+    "sha256": "61a74e16968716e55e3f7dcc3355c83cc581834b25487ac40c44d7b2337c2cb7"
+  },
+  "omacast/services/ClipboardWriter.qml": {
+    "bytes": 2584,
+    "sha256": "d5eb9e6d3f0981d20094e233bc744f4561eceac59caf8ff453528193421c1e94"
+  },
+  "omacast/services/JsonStore.qml": {
+    "bytes": 3234,
+    "sha256": "43ae61722599d6809863c3f6392c161e17fc3226c714cedc7fcc237dce0915ec"
+  },
+  "omacast/services/NativeSearch.qml": {
+    "bytes": 3148,
+    "sha256": "a6db655c0f18c11b6e76a82ca6639fe8a4f7d428f3b68c2ea2a7da8c3e6fc94e"
+  },
+  "omacast/services/OmarchyMenuSource.qml": {
+    "bytes": 6923,
+    "sha256": "d9a43d75745c5feffd10dcce6d74820dd539af3139e8e189342a0558dd28ee83"
+  },
+  "omacast/services/ScriptCommandSource.qml": {
+    "bytes": 1486,
+    "sha256": "995488682f232e0296501f94f44ad89b4c24b1892650b3f2153c1ad67d35b899"
+  },
+  "omacast/services/ScriptRunner.qml": {
+    "bytes": 1447,
+    "sha256": "cab8468786b54a59d28e14a9fcdf300a66a63d926dcd89ca500339fa71d99ad7"
+  },
+  "omacast/services/ThemeSource.qml": {
+    "bytes": 1082,
+    "sha256": "721f2f1e51fcb5c49f96a9f1afb7f9a658aca942eb5dff43b177441104563428"
+  },
+  "omacast/services/superwhisper-frame.py": {
+    "bytes": 2326,
+    "sha256": "87bd76adcb85eaab237457282bac4cf62dfaa1997ad2c94c236a94933bb8caea"
+  },
+  "omacast/site/README.md": {
+    "bytes": 7396,
+    "sha256": "efad145823d39fd055dfa9b2c9139bc0a379f002e3c83d5eb39e69dcdcbb66d7"
+  },
+  "omacast/site/build.mjs": {
+    "bytes": 1605,
+    "sha256": "d71027f22f131d12cf8a0f7f23d39cc6d819ad8224b996307c06f0ba63f1e5e1"
+  },
+  "omacast/site/public/404.html": {
+    "bytes": 1160,
+    "sha256": "acc23f91e3e791a88eca0a5c904638aef66cdb871d03fa6ed88d5ea4621a2bde"
+  },
+  "omacast/site/public/_headers": {
+    "bytes": 385,
+    "sha256": "b1b05c05417d8e292175204fb063cd33aff1efb8a5319694ae6ba545e49ef050"
+  },
+  "omacast/site/public/app.js": {
+    "bytes": 6195,
+    "sha256": "12a88de5d134dc359fdff93052e6106351795d181ac8dcb4e288d0a2834b2f7f"
+  },
+  "omacast/site/public/apple-touch-icon.png": {
+    "bytes": 669,
+    "sha256": "f5d97da9520d1a2b6750b69e63a59070e95eede64481813c5de71d90a22441bd"
+  },
+  "omacast/site/public/demo/NOTICE.md": {
+    "bytes": 2211,
+    "sha256": "b477a73d032f36dd66708100e19652b67032331289f6c783c925b13227889ef8"
+  },
+  "omacast/site/public/demo/OFL.txt": {
+    "bytes": 4399,
+    "sha256": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+  },
+  "omacast/site/public/demo/emoji-keywords.json": {
+    "bytes": 88075,
+    "sha256": "1e0e91094d6aaf2963d221ab4796bff84d4394b7d68e2733aeb63182257cd5af"
+  },
+  "omacast/site/public/demo/snapshot.json": {
+    "bytes": 56142,
+    "sha256": "9f2f0158a63549941efdbbfd2e54eca66b9b07b9239117115c0152410e87cc13"
+  },
+  "omacast/site/public/demo/symbols.woff2": {
+    "bytes": 27396,
+    "sha256": "2103e98ff396885cd3e40629ae2b7def2c6aa634a44cfd1a7d3cb20d10214fe4"
+  },
+  "omacast/site/public/favicon-32.png": {
+    "bytes": 396,
+    "sha256": "caaa66593f8cae4aaf367810205ec2473787526fe33724fcb8be6015d2da6b46"
+  },
+  "omacast/site/public/icon-512.png": {
+    "bytes": 1000,
+    "sha256": "036c14faf456a91990997e8f012561af50cba2d1b3c3511b1e961f8604c00efb"
+  },
+  "omacast/site/public/icon.svg": {
+    "bytes": 454,
+    "sha256": "7f35429aebd4afecfe0a031c7ca684252568ab30d5b1fd3be5236cf0081638c1"
+  },
+  "omacast/site/public/img/actions.webp": {
+    "bytes": 40204,
+    "sha256": "e58f023a71b2f9f51a1fda59c27617d20270a6a26063feb7fe73a36ecc38f328"
+  },
+  "omacast/site/public/img/fallbacks.webp": {
+    "bytes": 29374,
+    "sha256": "e722280638ac03b4ae0690a479c212e6dee50cb07bd7cdf78b4c52284ff38e9d"
+  },
+  "omacast/site/public/img/hero.webp": {
+    "bytes": 30682,
+    "sha256": "ac451e2e32d3ede36608f1366a2bdfef8a2196c4e63410a6ba61e6db44c5d567"
+  },
+  "omacast/site/public/img/search.webp": {
+    "bytes": 37988,
+    "sha256": "9b37be09a42e159066dc94630efe7de914c342c6fa7d83f240b658efc67556e7"
+  },
+  "omacast/site/public/img/themes.webp": {
+    "bytes": 80736,
+    "sha256": "a58cd88b8bd130fd20817db3902d44e9aa9f24327905c97856deec11460806b0"
+  },
+  "omacast/site/public/index.html": {
+    "bytes": 26259,
+    "sha256": "a2360f13114adaee34ea90d413d0687780c9dcef68dd2e0379fbb13bebeb1ff0"
+  },
+  "omacast/site/public/launcher.css": {
+    "bytes": 14516,
+    "sha256": "3474b51a5793e0a1df0be45a313db8daa2f4595e77a2f1ecbe8c58197ba853db"
+  },
+  "omacast/site/public/launcher.js": {
+    "bytes": 78720,
+    "sha256": "761f7ac9c9326570ca31df0ca9c0719bfd6b4a098591b463002a8dd53b8f6a70"
+  },
+  "omacast/site/public/styles.css": {
+    "bytes": 19793,
+    "sha256": "00143d8db2eeca74eec8faf1d017beca090dc607137d0d1daa47562511fe0ee7"
+  },
+  "omacast/site/snapshot.mjs": {
+    "bytes": 5716,
+    "sha256": "571b213136c2555b51e256c884e1815b1d9ef1c2147033215f8ffe1462fa7820"
+  },
+  "omacast/site/wrangler.jsonc": {
+    "bytes": 246,
+    "sha256": "9c7a746766c21000d2b476d3537da1bebb062f2eb3f2403953def4a58fa1a454"
+  },
+  "omacast/test-search.qml": {
+    "bytes": 1406,
+    "sha256": "77d99a47ec4481236927a80dea7a71dba92130fa6f980c1fb3176b11d29b5543"
+  },
+  "omacast/tests/calculator.test.js": {
+    "bytes": 9093,
+    "sha256": "d22e8ec7315e991c08cbd4048592c2e204dab512c41dd9f2aebca0851b887c9d"
+  },
+  "omacast/tests/clipboard-history.test.js": {
+    "bytes": 4838,
+    "sha256": "bf4e2a62e724cd96ab81dd165c387e346449390513a118ab225d98d0e2f340c0"
+  },
+  "omacast/tests/doctor.test.js": {
+    "bytes": 3122,
+    "sha256": "ee0b93af0aa5947ffd1071edb4bf8b3b5f8f46d9a1f42d069d69c5b75baf76eb"
+  },
+  "omacast/tests/emoji.test.js": {
+    "bytes": 3179,
+    "sha256": "e33f098aa2d87eff9e255e7aafccef211ef813add07de7d684ab2dc7eac6f856"
+  },
+  "omacast/tests/fixtures/omarchy-menu-v4.0.0.jsonc": {
+    "bytes": 866,
+    "sha256": "0e5afef494b64997609d6524a51e680221ebae03b3e28b4293e7c5d4554af323"
+  },
+  "omacast/tests/fixtures/omarchy-menu-v4.5.0-rc2.jsonc": {
+    "bytes": 1424,
+    "sha256": "1d54a9c53b83137b1ca81e6cfcce085d291f647694108952b8fe9b8c14ab4950"
+  },
+  "omacast/tests/frecency.test.js": {
+    "bytes": 1976,
+    "sha256": "828bcb59e4cb93dbfa322960be2e4d9d296a7dd352de36cd7ef212a8f3bccc90"
+  },
+  "omacast/tests/launcher-paste.test.js": {
+    "bytes": 5026,
+    "sha256": "55f3913da0427376ed6deaf448e84cf872fddca99cefafdbd704d853aae496ae"
+  },
+  "omacast/tests/loading-feedback.test.js": {
+    "bytes": 5409,
+    "sha256": "e03c5181638f13ad221d7fa0335a2257bcb47b5b5466a7dc26cd0aa93d3b54cf"
+  },
+  "omacast/tests/log.test.js": {
+    "bytes": 624,
+    "sha256": "15bb844fbdac82cf97b10d49717c0be27f9dfb25f39cfcd5f4abe7a0e3dac2ef"
+  },
+  "omacast/tests/logo.test.js": {
+    "bytes": 563,
+    "sha256": "e38a2d4a2456fbb5538980b1b8ebdf67a6c6e54b01455e1c005b04d8d6e01ed4"
+  },
+  "omacast/tests/marketplace.test.js": {
+    "bytes": 1945,
+    "sha256": "289b19f70bbf9b8c5909181b82c6238002050f1f363d1ba279ddc2938cbd99af"
+  },
+  "omacast/tests/menu-compatibility.test.js": {
+    "bytes": 6673,
+    "sha256": "b01147844c3d1173fede1cd3568bcf747c42a9053ba61e2b018730c0fb2757f6"
+  },
+  "omacast/tests/migrate.test.js": {
+    "bytes": 4792,
+    "sha256": "81637a2eb8bb1508012cd105969aeb5457598cd974d790927c7e7ea3e60d2b32"
+  },
+  "omacast/tests/native-search.test.js": {
+    "bytes": 6355,
+    "sha256": "614aabd9a656c3b5471c286c274334895b8049161ec916fbc657a144e8d752a4"
+  },
+  "omacast/tests/native-transport.sh": {
+    "bytes": 2375,
+    "sha256": "3df8619b1b9b9b7d19cc5a32aeb1cfa164e56c1426eae4c370e155d0fb9b9111"
+  },
+  "omacast/tests/omarchy-menu.test.js": {
+    "bytes": 4357,
+    "sha256": "56d5baa80566943e0dc7f535145b3780346f7b1bfaf4e51490a393fc13cffc89"
+  },
+  "omacast/tests/omarchy-native-guards.test.js": {
+    "bytes": 14530,
+    "sha256": "f7da8a6758afbb25863fbc847da5850131cafc426c1cde2b0b5616acef1e6c1b"
+  },
+  "omacast/tests/paths.test.js": {
+    "bytes": 2096,
+    "sha256": "c922ee7a271ddeeb4e97c2319d048e296b08ab46bc7412de3aa6bf8d5ecaaa47"
+  },
+  "omacast/tests/privacy.test.js": {
+    "bytes": 9868,
+    "sha256": "488da658b5f7e272d539dd65a84620741d5ea536cb10fdeee273d3876e8f1ef3"
+  },
+  "omacast/tests/qml-imports.test.js": {
+    "bytes": 2028,
+    "sha256": "20ab0053843cc1faabcfb79c4d9e0a0931819236552ed447cd8fe7c661a06a62"
+  },
+  "omacast/tests/ranker.test.js": {
+    "bytes": 8177,
+    "sha256": "aa46ea1818ac7549452d9e8f7e4508dda97cf60dd58411bb5d8efdf9c7cc149c"
+  },
+  "omacast/tests/rootsearch.test.js": {
+    "bytes": 10510,
+    "sha256": "1f9537a842030f6ccb440dac6829b878cc556eb07dad4a8cfc790613c054063a"
+  },
+  "omacast/tests/rows.test.js": {
+    "bytes": 2375,
+    "sha256": "c22f5da6604f66aab5ff9df8a45bd22aff4be4d8b568a731cf91494df7509961"
+  },
+  "omacast/tests/rpc.test.js": {
+    "bytes": 3135,
+    "sha256": "5835b354171e580674a9dff59b38e6063a857f0e4aa57e27e931197e33121d08"
+  },
+  "omacast/tests/script-commands.test.js": {
+    "bytes": 5720,
+    "sha256": "f8c70d086cc4d242ad7f8578f79d96cba871b15227a285ef27adc3ffb0eb2aba"
+  },
+  "omacast/tests/search-integration.test.js": {
+    "bytes": 2392,
+    "sha256": "65063c018e39e12943b75723cbb4277a78d0e23faa9884e49a8fab142523e793"
+  },
+  "omacast/tests/site-demo.test.js": {
+    "bytes": 3256,
+    "sha256": "846141a91c22fcbef0a346f9b5d9eca0cbb57226eba6d646f2419087fbb405f2"
+  },
+  "omacast/tests/smoke.sh": {
+    "bytes": 2771,
+    "sha256": "5b5fc47a864bd000350e1f8ef828cda14b2bb19bb9eac0bd43ddcc0dfd31376b"
+  },
+  "omacast/tests/themes.test.js": {
+    "bytes": 1348,
+    "sha256": "2f8fd20d23f6eb5d6bb915f1eea4625feddc3cc354643033497102fb7ed8d30e"
+  },
+  "omacast/ui/ActionPanel.qml": {
+    "bytes": 4821,
+    "sha256": "8860b951168d3320b47f1e7490eabb4135edd882e0c805a973cfee38b40073a8"
+  },
+  "omacast/ui/Alert.qml": {
+    "bytes": 3705,
+    "sha256": "e974e17f5ae188ebf8c097a95a10adc2e4ddc80b8230656a7682566f41cb302a"
+  },
+  "omacast/ui/DetailPane.qml": {
+    "bytes": 4751,
+    "sha256": "cd7b641bbb012959f4381de99ba6f142fac4c6b30f3af957b1669148e110806b"
+  },
+  "omacast/ui/InfoPanel.qml": {
+    "bytes": 2050,
+    "sha256": "dd3b2a78a9174a449c59e61975c1572cf330d2cdde07747acb6c1611f0a42e51"
+  },
+  "omacast/ui/KeyHint.qml": {
+    "bytes": 955,
+    "sha256": "46da0221a574da8df6de2f2bc96d3c481137dc305c190acf1e33a323ca6ba573"
+  },
+  "omacast/ui/LauncherWindow.qml": {
+    "bytes": 58176,
+    "sha256": "3656f1bbf6469a6d49a94d91cfc21d1a6b9df2f0b028dc8f9209ca289f72c7e8"
+  },
+  "omacast/ui/Logo.qml": {
+    "bytes": 413,
+    "sha256": "7acefe85becfafc1983f27ac6a77756eadf854c6c1ee1aa29a88a9a97408c79d"
+  },
+  "omacast/ui/ResultRow.qml": {
+    "bytes": 11212,
+    "sha256": "b2ca775cbfd8ad2ab24bccb6c4bc2f9a6c3ce2f63de6c413a13469c4e9e1d95f"
+  },
+  "omacast/ui/logo.svg": {
+    "bytes": 454,
+    "sha256": "7f35429aebd4afecfe0a031c7ca684252568ab30d5b1fd3be5236cf0081638c1"
   },
   "osd/Osd.qml": {
     "bytes": 7720,
@@ -672,8 +1208,8 @@
     "sha256": "95aaa37d8139b3cc5e9ebcda499eefe620f9f0873ea0a21d48e1d0c8f95c3e57"
   },
   "shell.json": {
-    "bytes": 2421,
-    "sha256": "1bc4b9d39897417bb60ac23e390e2398d765567ceb52a8c5967f975b885e373c"
+    "bytes": 2548,
+    "sha256": "65b5221e5940666da3ee7761b32704b37e69f85ca43a1c0cbbf645f49abbd793"
   },
   "skill/SKILL.md": {
     "bytes": 14353,

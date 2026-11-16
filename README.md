@@ -2,6 +2,21 @@
 
 A portable snapshot of my Omarchy preferences: Ayu Dark custom theme, wallpapers, bar layout, shortcuts, 150% audio controls, app choices, VS Code profiles, and matching hardware fixes.
 
+Omacast is the default launcher. Its source and license are bundled for offline restore; installation enables the plugin, links its CLI, and restores the shortcuts below. Clipboard history, recordings, search history, and account data are excluded.
+
+| Shortcut | Action |
+|---|---|
+| Super+Space / Alt+Space / Super+Alt+Space | Omacast launcher |
+| Super+E / Super+Ctrl+E | Omacast emoji |
+| Super+V / Super+Ctrl+V | Omacast clipboard |
+| Super+Ctrl+Shift+Space | Omacast themes |
+| Super+Ctrl+Space | Wallpaper picker through Omacast |
+| Super+Ctrl+H | Omacast hardware menu |
+| Super+Ctrl+C / O / S / R | Omacast capture / toggle / share / reminder menus |
+| Super+Escape | Omacast system menu |
+
+Super+E replaces Files; Super+Shift+E still opens Files in the current directory. Super+Ctrl+T remains btop. Audio, network, Bluetooth, display and power-profile controls retain their native panels. Wallpaper selection uses Omarchy's image picker through Omacast's Background action. Superwhisper/dictation shortcuts are disabled. Omacast's navigation submap enables its built-in Super+J/K, paste, and clear-search shortcuts.
+
 **The installer is self-contained.** `omarchy-my-setup.py` embeds the theme, wallpapers, plugins, and maintenance sources. It does not require the original `~/Work`, a `custom-theme.tar.gz` file, or an existing wallpaper directory. Missing apps and editor extensions still need internet access.
 
 ## Restore on a fresh Omarchy install

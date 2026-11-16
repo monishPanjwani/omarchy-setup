@@ -1,37 +1,8 @@
 {
   "bar": {
-    "background": "none",
+    "background": "opaque",
     "layout": {
       "center": [
-        {
-          "cities": [
-            {
-              "name": "Kolkata",
-              "zone": "Asia/Kolkata"
-            },
-            {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
-            },
-            {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
-            },
-            {
-              "name": "New York",
-              "zone": "America/New_York"
-            },
-            {
-              "name": "London",
-              "zone": "Europe/London"
-            }
-          ],
-          "id": "omarchy.elsewhen",
-          "units": "C"
-        },
-        {
-          "id": "omarchy.weather"
-        },
         {
           "birthYear": 2007,
           "format": "ddd d MMM h:mm AP",
@@ -53,7 +24,40 @@
       ],
       "left": [
         {
-          "id": "omarchy.menu"
+          "id": "omarchy.weather"
+        },
+        {
+          "cities": [
+            {
+              "name": "Kolkata",
+              "zone": "Asia/Kolkata"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "lat": 12.16667,
+              "lon": -68.96667,
+              "name": "Curaçao",
+              "region": "CW",
+              "zone": "America/Curacao"
+            }
+          ],
+          "id": "omarchy.elsewhen",
+          "units": "C"
         },
         {
           "id": "omarchy.workspaces"
@@ -61,10 +65,10 @@
       ],
       "right": [
         {
-          "id": "omarchy.tray"
+          "id": "omarchy.tailscale"
         },
         {
-          "id": "omarchy.tailscale"
+          "id": "omarchy.tray"
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -79,6 +83,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.microphone"
+        },
+        {
           "id": "monish.audio"
         },
         {
@@ -88,14 +95,7 @@
           "id": "omarchy.power"
         }
       ],
-      "tray": [
-        {
-          "id": "omarchy.microphone"
-        },
-        {
-          "id": "superwhisper.panel"
-        }
-      ]
+      "tray": []
     },
     "position": "top"
   },
@@ -124,6 +124,9 @@
   "plugins": [
     {
       "id": "monish.osd"
+    },
+    {
+      "id": "typecraft.omacast"
     }
   ],
   "version": 1

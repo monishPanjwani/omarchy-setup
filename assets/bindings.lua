@@ -84,3 +84,6 @@ o.rebind("XF86AudioLowerVolume", "Volume down", "/home/monish/.config/omarchy/sc
 o.rebind("XF86AudioMute", "Mute", "/home/monish/.config/omarchy/scripts/volume-150 mute-toggle", { locked = true })
 o.rebind("ALT + XF86AudioRaiseVolume", "Volume up precise", "/home/monish/.config/omarchy/scripts/volume-150 +1", { locked = true, repeating = true })
 o.rebind("ALT + XF86AudioLowerVolume", "Volume down precise", "/home/monish/.config/omarchy/scripts/volume-150 -1", { locked = true, repeating = true })
+
+-- Replace the theme menu shortcut with the system monitor.
+o.rebind("SUPER + CTRL + T", "Activity / btop", { tui = "btop" })
