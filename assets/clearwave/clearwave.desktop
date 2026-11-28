@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ClearWave
+Comment=Linux playback enhancement and microphone cleanup
+Exec=clearwave open
+Icon=audio-input-microphone
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=microphone;noise;audio;speaker;
+StartupNotify=true

@@ -37,6 +37,15 @@ What the default run installs
 
 The saved bindings replace the destination's `bindings.lua`, with a backup first. They replace browser/file-manager/editor/clipboard shortcuts, use Super+Ctrl+W for the network panel instead of the background picker, add monitor-specific number workspaces, and replace volume keys with the 150% controls. Other existing plugin settings are retained where possible. A managed monitor block is appended rather than discarding existing monitor configuration.
 
+ClearWave
+---------
+
+The x86_64 installer includes the native [ClearWave build at 2caf980](https://github.com/monishPanjwani/ClearWave/commit/2caf980be7a4ba9c15153764e29554610945f7fb) with RNNoise and the saved-device login fix. It installs under the destination user's XDG data directory with a launcher, tray icons and license notices. Use `--skip-packages` to skip this app installation.
+
+On a fresh profile the saved mic starts at graphical login as the default input. The saved Natural preset enables RNNoise, monitoring and background operation. The restore itself does not start capture. On a different machine select its physical mic and headphone output in ClearWave before relying on automatic processing. Reinstalling preserves an existing profile and its choice of login startup.
+
+For a binary update, build the desired ClearWave revision with `./scripts/build.sh gui`, copy its release executable, notices and documentation into `assets/clearwave/app`, and update the revision above. The license archive in `app/doc` contains the release's entire `dist/licenses` tree. The normal offline build embeds those files. The optional capture refreshes settings and login preference from the installed app.
+
 Portability and limits
 ----------------------
 

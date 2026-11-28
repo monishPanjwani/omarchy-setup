@@ -15,6 +15,50 @@
     "bytes": 4105,
     "sha256": "12eed317dcb0fd41070dd99145204b0e3433a496041a0259c9fc371184465597"
   },
+  "clearwave/app/clearwave": {
+    "bytes": 14170504,
+    "sha256": "ebc7732008592e922841e25bc695f75b486d784b78ec3f352975e09cad3e8322"
+  },
+  "clearwave/app/doc/LICENSE": {
+    "bytes": 1079,
+    "sha256": "984f47e2ef1ec2f5bd16a4a9553bc4ffe9dc0b99c1aced1d8f1d1281f6b61db4"
+  },
+  "clearwave/app/doc/README.md": {
+    "bytes": 16888,
+    "sha256": "9d09ea5f2800cbe3d3639610849a5833b355d92661fcf9fd0074d5adf5d6ec2c"
+  },
+  "clearwave/app/doc/THIRD_PARTY_NOTICES.md": {
+    "bytes": 4698,
+    "sha256": "391ecfbc5f111e4cea6ceba1c0856421d8f5accbf9de6626be15ee67bdc46b18"
+  },
+  "clearwave/app/doc/dependency-licenses.tar.gz": {
+    "bytes": 114598,
+    "sha256": "7f7cdc559f8ea36e50b5aef0af5d18334f77b993ddcee0bb0ff2ee6b8c8d2afc"
+  },
+  "clearwave/clearwave.desktop": {
+    "bytes": 258,
+    "sha256": "736dc0bb36cba5bceead856211e7336d6de183924646a7b6cafd7d28096cb2f9"
+  },
+  "clearwave/login.json": {
+    "bytes": 5,
+    "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+  },
+  "clearwave/settings.json": {
+    "bytes": 1051,
+    "sha256": "004859a1094e760e31df23b2a0acc2737c3487a8493287634770ce7dee42daf7"
+  },
+  "clearwave/tray/clearwave-error-symbolic.svg": {
+    "bytes": 188,
+    "sha256": "103caf0723cf3c3b780933ea65a6b4736b33157d53f34e5b4cf3a14e3a0ba644"
+  },
+  "clearwave/tray/clearwave-idle-symbolic.svg": {
+    "bytes": 179,
+    "sha256": "fc4897d355315ea27ee78d975c835aeffd8bfdcb915e2483bf6fcb1fa94093de"
+  },
+  "clearwave/tray/clearwave-processing-symbolic.svg": {
+    "bytes": 201,
+    "sha256": "5043166da12fb437565186950bc3eb1ac59981186d895b6ccff01173363520f6"
+  },
   "editor-settings.json": {
     "bytes": 373,
     "sha256": "1aeeadb64b10e56d25611b4a0d84163cc91f43c750963de8204ba8831836e738"
@@ -68,20 +112,20 @@
     "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
   },
   "maintenance/README.md": {
-    "bytes": 7702,
-    "sha256": "49e8a76739e2989fce648d82067dc5a4ebcfcb1f799232eb6e60290b6072845f"
+    "bytes": 7972,
+    "sha256": "27bca36ca6ccccb99e45642c8bcce37efa0655f59b05b9b6a1cd23f1fd022696"
   },
   "maintenance/SETUP.md": {
-    "bytes": 10387,
-    "sha256": "0c1a1cd7063c62ea86a63e7ea8b91d50d36ea47181ac029493ab19b1456f4afe"
+    "bytes": 11600,
+    "sha256": "c5d0bcc4a10ca051cf788b08574a63c2330a5a314380bd79405c1502764a7765"
   },
   "maintenance/build.py": {
-    "bytes": 10261,
-    "sha256": "aceff05a940acffbf2f775b95c96fd121b0ac402ed525446daefc00228df6dbe"
+    "bytes": 11194,
+    "sha256": "c2953c86efecf9d8791cf6d451d58eb05b1b1d00c263fc53c422a34e9b36a507"
   },
   "maintenance/installer.py": {
-    "bytes": 34191,
-    "sha256": "f610f28ce1a4a99e97d1bee327f511a4184e60fde3d34df8ebc12824749e219e"
+    "bytes": 36156,
+    "sha256": "391997fc6b3ac6ce4af63cc1b1ef3d010537fa4cec718de7b8bb8dc71ed51da2"
   },
   "maintenance/nvidia-migration.sh": {
     "bytes": 4250,
@@ -92,8 +136,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "maintenance/test_installer.py": {
-    "bytes": 20788,
-    "sha256": "f5a4540b768b3126919639544025db5c607a42d38c28a728281125406b2e7dbd"
+    "bytes": 22944,
+    "sha256": "ff3eb392fb411ce0f6dfc5cfdafe67df9a1e3e86583392966b1062904453e9f7"
   },
   "nvidia-migration.sh": {
     "bytes": 4250,

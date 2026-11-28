@@ -38,6 +38,8 @@ Capture and reminder fallbacks include Shift to preserve Super+Ctrl+Alt+C (scree
 
 **The installer is self-contained.** `omarchy-my-setup.py` embeds the theme, wallpapers, plugins, and maintenance sources. It does not require the original `~/Work`, a `custom-theme.tar.gz` file, or an existing wallpaper directory. Missing apps and editor extensions still need internet access.
 
+The x86_64 bundle also installs ClearWave with RNNoise and the microphone login fix. A fresh profile restores the saved Natural preset, mic monitoring, and processed microphone at graphical login. On other hardware, select the intended mic and headphones in ClearWave.
+
 ## Restore on a fresh Omarchy install
 
 Copy this repository to `~/data/omarchy-setup`, then run as your normal desktop user:

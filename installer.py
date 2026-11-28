@@ -19,7 +19,7 @@ import tempfile
 PAYLOAD_B64 = ''  # Replaced by build.py in the standalone distribution.
 PAYLOAD_SHA256 = ''
 APPS = ['brave-origin-bin', 'visual-studio-code-bin', 'intellij-idea-oss',
-        'tailscale']
+        'tailscale', 'libpulse']
 TOOLS = ['node', 'gh', 'uv', 'codex', 'antigravity-cli', 'opencode', 'java']
 AUDIO_ID, OSD_ID = 'mysetup.audio', 'mysetup.osd'
 OMACAST_ID = 'typecraft.omacast'
@@ -208,6 +208,35 @@ class Installer:
             for pkg in ['cliamp', 'moonlight-qt']:
                 if subprocess.run(['pacman', '-Q', pkg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
                     self.run(['sudo', 'pacman', '-R', '--noconfirm', '--', pkg])
+
+    def install_clearwave(self):
+        if os.uname().machine != 'x86_64':
+            self.note('Skipping the x86_64 ClearWave build on this architecture.')
+            return
+        data = Path(os.environ.get('XDG_DATA_HOME') or self.home / '.local/share')
+        config = Path(os.environ.get('XDG_CONFIG_HOME') or self.config)
+        binary = data / 'clearwave/clearwave'
+        for name, (content, mode) in self.files.items():
+            if name.startswith('clearwave/app/'):
+                self.write(data / 'clearwave' / name.removeprefix('clearwave/app/'), content, mode)
+            elif name.startswith('clearwave/tray/'):
+                self.write(data / 'icons/hicolor/scalable/status' / Path(name).name, content)
+        # Use the same desktop-entry escaping as ClearWave's native installer.
+        command = str(binary).replace('%', '%%')
+        command = ''.join('\\' + c if c in '\\"`$' else c for c in command).replace('\\', '\\\\')
+        prefix = '/usr/bin/env ' if '%' in str(binary) else ''
+        entry = self.read('clearwave/clearwave.desktop').replace(
+            'Exec=clearwave open', f'Exec={prefix}"{command}" open')
+        self.write(data / 'applications/clearwave.desktop', entry)
+        settings = config / 'clearwave/settings.json'
+        fresh = not settings.exists() and not settings.is_symlink()
+        login = config / 'autostart/clearwave.desktop'
+        enable = fresh and json.loads(self.read('clearwave/login.json')) and not login.exists()
+        self.backup(login)
+        self.run(['env', '-u', 'APPIMAGE', f'XDG_CONFIG_HOME={config}', binary,
+                  'autostart', 'enable' if enable else 'repair'])
+        if fresh:
+            self.write(settings, self.read('clearwave/settings.json'), 0o600)
 
     def install_files(self):
         theme = self.config / 'omarchy/themes/custom'
@@ -523,6 +552,8 @@ WantedBy=sleep.target
         self.note('Omacast: bundled plugin and CLI, default launcher, emoji, clipboard, theme, wallpaper and menu shortcuts.')
         toggle = json.loads(self.read('superwhisper-shortcuts.json'))['toggle']
         self.note(f'Superwhisper: hold Pause to talk, release to stop. Recording toggle: {toggle or "disabled"}.')
+        if not self.args.skip_packages:
+            self.note('ClearWave: bundled x86_64 RNNoise build and saved microphone login preferences.')
         self.note('Apps: ' + ', '.join(APPS) + '; mise tools: ' + ', '.join(TOOLS))
         self.note('VS Code profiles: NodeJs, FrontEnd, Python, with curated settings and their extension lists.')
         self.note('Hardware: automatic matching only. Proprietary NVIDIA 580 preference: ' + str(self.args.nvidia_580 and not self.args.skip_hardware and not self.args.skip_packages))
@@ -542,6 +573,7 @@ WantedBy=sleep.target
         try:
             if not self.args.skip_packages:
                 self.install_packages()
+                self.install_clearwave()
             self.install_files()
             self.setup_superwhisper()
             self.install_maintenance_files()

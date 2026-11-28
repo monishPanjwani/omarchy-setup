@@ -131,6 +131,17 @@ def main():
             shortcuts = json.loads(result.stdout)['shortcuts']
             saved = {key: shortcuts[key] for key in ('toggle', 'hold')}
             assets['superwhisper-shortcuts.json'] = ((json.dumps(saved, indent=2) + '\n').encode(), 0o644)
+        clearwave_config = Path(os.environ.get('XDG_CONFIG_HOME') or home / '.config') / 'clearwave/settings.json'
+        clearwave_binary = Path(os.environ.get('XDG_DATA_HOME') or home / '.local/share') / 'clearwave/clearwave'
+        if clearwave_config.is_file() and clearwave_binary.is_file():
+            profile = json.loads(clearwave_config.read_text())
+            allowed = ('version', 'input', 'output', 'monitor', 'headphones', 'background', 'startup', 'theme')
+            snapshot = {key: profile[key] for key in allowed if key in profile}
+            login = subprocess.run([clearwave_binary, 'autostart', 'status', '--json'],
+                                   check=True, capture_output=True, text=True)
+            for name, value in [('settings', snapshot), ('login', json.loads(login.stdout)['enabled'])]:
+                assets[f'clearwave/{name}.json'] = ((json.dumps(value, indent=2) + '\n').encode(), 0o644)
+
         add('omacast.lua', home / '.config/hypr/omacast.lua')
         tree('omacast', home / '.config/omarchy/plugins/typecraft.omacast')
         add('shell.json', home / '.config/omarchy/shell.json')

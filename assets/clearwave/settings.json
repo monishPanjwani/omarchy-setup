@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "input": {
+    "device": "alsa_input.pci-0000_00_1f.3.analog-stereo",
+    "preset": "Natural",
+    "processing": {
+      "gain_db": 0.0,
+      "eq_db": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bass_db": 0.0,
+      "clarity_db": 0.0,
+      "width": 1.0,
+      "threshold_db": -18.0,
+      "ratio": 1.0,
+      "low_cut_hz": 70.0,
+      "denoise": true
+    }
+  },
+  "output": {
+    "device": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+    "preset": "Neutral",
+    "processing": {
+      "gain_db": 0.0,
+      "eq_db": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bass_db": 0.0,
+      "clarity_db": 0.0,
+      "width": 1.0,
+      "threshold_db": -18.0,
+      "ratio": 1.0,
+      "low_cut_hz": 0.0,
+      "denoise": false
+    }
+  },
+  "monitor": true,
+  "headphones": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "background": true,
+  "startup": {
+    "output": false,
+    "microphone": true,
+    "default_output": true,
+    "default_input": true
+  }
+}

@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -41,6 +42,41 @@ class SetupTests(unittest.TestCase):
         walls = [n for n in self.files if n.startswith('wallpapers/')]
         self.assertEqual(len(walls), 12)
         self.assertIn('theme/shell.toml', self.files)
+
+    @unittest.skipUnless(os.uname().machine == 'x86_64', 'bundled ClearWave architecture')
+    def test_clearwave_fresh_login_and_existing_preferences(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            home = Path(tmp) / 'Other % User'
+            data, config = home / 'data-dir', home / 'config-dir'
+            commands = home / 'bin'
+            commands.mkdir(parents=True)
+            systemctl = commands / 'systemctl'
+            systemctl.write_text('#!/bin/sh\nexit 1\n')  # No legacy ClearWave service.
+            systemctl.chmod(0o755)
+            env = dict(HOME=str(home), XDG_DATA_HOME=str(data), XDG_CONFIG_HOME=str(config),
+                       PATH=str(commands) + os.pathsep + os.environ['PATH'])
+            with patch.dict(os.environ, env):
+                obj = m.Installer(options(), home, self.files)
+                obj.install_clearwave()
+                binary = data / 'clearwave/clearwave'
+                self.assertEqual(binary.read_bytes(), self.files['clearwave/app/clearwave'][0])
+                self.assertTrue(os.access(binary, os.X_OK))
+                entry = (config / 'autostart/clearwave.desktop')
+                self.assertIn(str(binary), entry.read_text())
+                self.assertIn(' startup', entry.read_text())
+                launcher = (data / 'applications/clearwave.desktop').read_text()
+                self.assertIn(str(binary).replace('%', '%%'), launcher)
+                settings = config / 'clearwave/settings.json'
+                profile = json.loads(settings.read_text())
+                self.assertTrue(profile['input']['processing']['denoise'])
+                self.assertTrue(profile['startup']['microphone'])
+                self.assertTrue(profile['startup']['default_input'])
+                profile['monitor'] = False
+                settings.write_text(json.dumps(profile))
+                entry.unlink()
+                m.Installer(options(), home, self.files).install_clearwave()
+                self.assertEqual(json.loads(settings.read_text()), profile)
+                self.assertFalse(entry.exists())
 
     def test_username_escaping_and_different_displays(self):
         home = Path('/tmp/A User\'s Café Home')
