@@ -87,3 +87,7 @@ o.rebind("ALT + XF86AudioLowerVolume", "Volume down precise", "/home/monish/.con
 
 -- Replace the theme menu shortcut with the system monitor.
 o.rebind("SUPER + CTRL + T", "Activity / btop", { tui = "btop" })
+
+o.bind_hold("Pause",
+  "Start Superwhisper push-to-talk", "/usr/bin/superwhisper start",
+  "Stop Superwhisper push-to-talk", "/usr/bin/superwhisper stop")

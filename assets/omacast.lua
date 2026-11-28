@@ -1,7 +1,7 @@
 -- Omacast is the default launcher and menu entry point.
 -- Respect personal actions in bindings.lua; ask before overriding custom keys.
 -- Super+V is an explicitly approved exception for Omacast clipboard history.
--- Disable dictation shortcuts and Superwhisper's remaining shortcuts.
+-- Clear legacy dictation bindings. Pause and Right Ctrl are configured separately.
 hl.unbind("ALT + Alt_R")
 hl.unbind("CTRL + ALT + SPACE")
 hl.unbind("ESCAPE")

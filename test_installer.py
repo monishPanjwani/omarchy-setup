@@ -117,6 +117,12 @@ class SetupTests(unittest.TestCase):
             self.assertIn('require("hypr.bindings")', (config / 'hypr/hyprland.lua').read_text())
             self.assertEqual((config / 'hypr/hyprland.lua').read_text().count('require("hypr.omacast")'), 1)
             self.assertNotIn('/home/monish', (config / 'hypr/omacast.lua').read_text())
+            bindings = (config / 'hypr/bindings.lua').read_text()
+            self.assertIn('o.bind_hold("Pause",', bindings)
+            self.assertIn('"/usr/bin/superwhisper start"', bindings)
+            self.assertIn('"/usr/bin/superwhisper stop"', bindings)
+            self.assertNotIn('o.bind("grave"', bindings)
+            self.assertEqual((config / 'superwhisper/shortcuts.lua').read_text(), '-- previous dictation shortcuts\n')
             self.assertTrue((config / 'omarchy/themes/custom/backgrounds').is_symlink())
             self.assertEqual((config / 'omarchy/themes/custom/backgrounds').resolve(), home / 'data/wallpaper')
             self.assertNotIn('/home/monish', (config / 'hypr/bindings.lua').read_text())
@@ -145,6 +151,22 @@ class SetupTests(unittest.TestCase):
             self.assertEqual((config / 'hypr/hyprland.lua').read_text(), '-- existing user config\nrequire("hypr.bindings")\n')
             self.assertEqual((config / 'superwhisper/shortcuts.lua').read_text(), '-- previous dictation shortcuts\n')
             self.assertFalse((home / 'data/wallpaper/dark-abstract.png').exists())
+
+    def test_restore_superwhisper_shortcuts(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            obj = m.Installer(options(skip_packages=False), Path(tmp), self.files)
+            with patch.object(m.shutil, 'which', return_value=None), patch.object(obj, 'run') as run:
+                obj.setup_superwhisper()
+                self.assertEqual([call.args[0] for call in run.call_args_list], [
+                    ['omarchy', 'install', 'dictation', 'superwhisper', '--background'],
+                    ['superwhisper', 'shortcuts', 'set', 'toggle', 'RightControl'],
+                    ['superwhisper', 'shortcuts', 'set', 'hold', 'none'],
+                    ['superwhisper', 'shortcuts', 'apply'],
+                ])
+                obj.args.skip_packages = True
+                run.reset_mock()
+                obj.setup_superwhisper()
+                run.assert_not_called()
 
     def test_editor_jsonc_and_existing_profile_import(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):

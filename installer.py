@@ -301,15 +301,33 @@ class Installer:
         self.replace_tree(self.config / 'omarchy/plugins' / OMACAST_ID, 'omacast')
         self.write(self.config / 'hypr/omacast.lua', self.read('omacast.lua'))
         self.write(main, managed_block(previous, 'omacast', 'require("hypr.omacast")'))
-        self.write(self.config / 'superwhisper/shortcuts.lua',
-                   '-- Superwhisper keyboard integration disabled by personal setup.\n'
-                   '-- Omacast shortcuts live in ~/.config/hypr/omacast.lua.\n')
         cli = self.home / '.local/bin/omacast'
         self.backup(cli)
         cli.parent.mkdir(parents=True, exist_ok=True)
         if cli.exists() or cli.is_symlink():
             cli.unlink()
         cli.symlink_to(self.config / 'omarchy/plugins' / OMACAST_ID / 'bin/omacast')
+
+    def setup_superwhisper(self):
+        backend = self.config / 'omarchy/defaults/dictation'
+        installed = shutil.which('superwhisper')
+        if self.args.skip_packages and not installed:
+            self.note('Superwhisper is absent. Install it and rerun to activate the dictation shortcuts.')
+            return
+        for path in [backend, self.config / 'superwhisper/preferences.json',
+                     self.config / 'superwhisper/shortcuts.lua']:
+            self.backup(path)
+        selected = backend.is_file() and backend.read_text().strip() == 'superwhisper'
+        if not self.args.skip_packages and (not installed or not selected):
+            self.run(['omarchy', 'install', 'dictation', 'superwhisper', '--background'])
+        elif not selected:
+            self.run(['omarchy', 'dictation', 'use', 'superwhisper'])
+
+        saved = json.loads(self.read('superwhisper-shortcuts.json'))
+        # Enable the desired recording shortcut before clearing the other one.
+        for key in sorted(('toggle', 'hold'), key=lambda key: not saved[key]):
+            self.run(['superwhisper', 'shortcuts', 'set', key, saved[key] or 'none'], capture=True)
+        self.run(['superwhisper', 'shortcuts', 'apply'], capture=True)
 
     def setup_tools_and_editor(self):
         # Preserve other tool declarations in the supported global config file.
@@ -479,10 +497,13 @@ WantedBy=sleep.target
         self.run(['hyprctl', 'reload'])
         errors = self.run(['hyprctl', 'configerrors'], capture=True).stdout.strip()
         if errors:
-            # Restore compositor configs and removed dictation integration together.
+            # Restore the compositor files and any saved dictation integration.
             for rel in ['hypr/bindings.lua', 'hypr/input.lua', 'hypr/monitors.lua',
-                        'hypr/hyprland.lua', 'hypr/omacast.lua', 'superwhisper/shortcuts.lua']:
-                restore_one(str(self.config / rel), self.saved[str(self.config / rel)], self.backup_dir)
+                        'hypr/hyprland.lua', 'hypr/omacast.lua', 'superwhisper/shortcuts.lua',
+                        'superwhisper/preferences.json', 'omarchy/defaults/dictation']:
+                path = str(self.config / rel)
+                if path in self.saved:
+                    restore_one(path, self.saved[path], self.backup_dir)
             self.run(['hyprctl', 'reload'])
             self.run(['hyprctl', 'configerrors'], capture=True)
             raise RuntimeError('Hyprland rejected the new configuration; previous Hyprland files restored.\n' + errors)
@@ -499,7 +520,9 @@ WantedBy=sleep.target
     def execute(self):
         self.preflight()
         self.note('Personal setup: Ayu theme + bundled wallpapers, bar, input, shortcuts, 150% audio, Outpost.')
-        self.note('Omacast: bundled plugin and CLI, default launcher, emoji, clipboard, theme, wallpaper and menu shortcuts; Superwhisper shortcuts disabled.')
+        self.note('Omacast: bundled plugin and CLI, default launcher, emoji, clipboard, theme, wallpaper and menu shortcuts.')
+        toggle = json.loads(self.read('superwhisper-shortcuts.json'))['toggle']
+        self.note(f'Superwhisper: hold Pause to talk, release to stop. Recording toggle: {toggle or "disabled"}.')
         self.note('Apps: ' + ', '.join(APPS) + '; mise tools: ' + ', '.join(TOOLS))
         self.note('VS Code profiles: NodeJs, FrontEnd, Python, with curated settings and their extension lists.')
         self.note('Hardware: automatic matching only. Proprietary NVIDIA 580 preference: ' + str(self.args.nvidia_580 and not self.args.skip_hardware and not self.args.skip_packages))
@@ -520,6 +543,7 @@ WantedBy=sleep.target
             if not self.args.skip_packages:
                 self.install_packages()
             self.install_files()
+            self.setup_superwhisper()
             self.install_maintenance_files()
             self.setup_tools_and_editor()
             if not self.args.skip_dns:

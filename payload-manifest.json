@@ -12,8 +12,8 @@
     "sha256": "916f118d148c5fe32319c918bccb6778a7bbafcf5ab8b7a91d23214549834b25"
   },
   "bindings.lua": {
-    "bytes": 3949,
-    "sha256": "00b19a2f90cd1d466ccc760951ddc49f75779ca4184830752ee97dae197a0e14"
+    "bytes": 4105,
+    "sha256": "12eed317dcb0fd41070dd99145204b0e3433a496041a0259c9fc371184465597"
   },
   "editor-settings.json": {
     "bytes": 373,
@@ -68,20 +68,20 @@
     "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
   },
   "maintenance/README.md": {
-    "bytes": 7631,
-    "sha256": "ce7752ee656e2cad5c20fdd079c86a6118bf261217ad2886aec3ce252867d76f"
+    "bytes": 7702,
+    "sha256": "49e8a76739e2989fce648d82067dc5a4ebcfcb1f799232eb6e60290b6072845f"
   },
   "maintenance/SETUP.md": {
-    "bytes": 10097,
-    "sha256": "24aa90afc2de0b8c3c9df22e8b9c90e942ff3e57b29af477405bad7edf275a29"
+    "bytes": 10387,
+    "sha256": "0c1a1cd7063c62ea86a63e7ea8b91d50d36ea47181ac029493ab19b1456f4afe"
   },
   "maintenance/build.py": {
-    "bytes": 9791,
-    "sha256": "3f46e1421459ae0ef9d45de6f56014ad74b84936625010ecc55d90cf1748940e"
+    "bytes": 10261,
+    "sha256": "aceff05a940acffbf2f775b95c96fd121b0ac402ed525446daefc00228df6dbe"
   },
   "maintenance/installer.py": {
-    "bytes": 32841,
-    "sha256": "905cdf6e965a1f1c124edad95b314ef9777451062a70a4b64890813307b41767"
+    "bytes": 34191,
+    "sha256": "f610f28ce1a4a99e97d1bee327f511a4184e60fde3d34df8ebc12824749e219e"
   },
   "maintenance/nvidia-migration.sh": {
     "bytes": 4250,
@@ -92,8 +92,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "maintenance/test_installer.py": {
-    "bytes": 19409,
-    "sha256": "3e9c4a1b7952cb4c723dfb1698cc281b7cc676a88fabe9b12297d1912da039e9"
+    "bytes": 20788,
+    "sha256": "f5a4540b768b3126919639544025db5c607a42d38c28a728281125406b2e7dbd"
   },
   "nvidia-migration.sh": {
     "bytes": 4250,
@@ -104,8 +104,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "omacast.lua": {
-    "bytes": 3981,
-    "sha256": "29fbbd422dae6d76ff53ff365f014498b84a82ff003af805cec59edecaee1a08"
+    "bytes": 3994,
+    "sha256": "585f37b9c5072d0986ad701489a714f605499b2274f568b3e08130085615b99b"
   },
   "omacast/.actrc": {
     "bytes": 60,
@@ -1238,6 +1238,10 @@
   "skill/theming.md": {
     "bytes": 3245,
     "sha256": "2122773366e589c36ddd9a4b74b9bb96da96190b5f1434197e0a1ffad0942d36"
+  },
+  "superwhisper-shortcuts.json": {
+    "bytes": 45,
+    "sha256": "88ed709aa74a0aba7bd8b0b907b759600862f4e5b0ad220bb015190e96b50dde"
   },
   "theme/colors.toml": {
     "bytes": 652,

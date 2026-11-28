@@ -9,6 +9,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import tarfile
 import tempfile
 
@@ -123,6 +125,12 @@ def main():
         tree('skill', home / '.codex/skills/omarchy')
         for name in ['bindings.lua', 'input.lua']:
             add(name, home / '.config/hypr' / name)
+        if shutil.which('superwhisper'):
+            result = subprocess.run(['superwhisper', 'shortcuts', 'show'], text=True,
+                                    capture_output=True, check=True)
+            shortcuts = json.loads(result.stdout)['shortcuts']
+            saved = {key: shortcuts[key] for key in ('toggle', 'hold')}
+            assets['superwhisper-shortcuts.json'] = ((json.dumps(saved, indent=2) + '\n').encode(), 0o644)
         add('omacast.lua', home / '.config/hypr/omacast.lua')
         tree('omacast', home / '.config/omarchy/plugins/typecraft.omacast')
         add('shell.json', home / '.config/omarchy/shell.json')
