@@ -2,39 +2,20 @@
 
 A portable snapshot of my Omarchy preferences: Ayu Dark custom theme, wallpapers, bar layout, shortcuts, 150% audio controls, app choices, VS Code profiles, and matching hardware fixes.
 
-Omacast is the default launcher. Its source and license are bundled for offline restore; installation enables the plugin, links its CLI, and restores the shortcuts below. Clipboard history, recordings, search history, and account data are excluded.
+The setup uses Omarchy’s built-in launcher, clipboard, emoji picker, and system menus. Your personal bindings restore the following shortcuts.
 
 | Shortcut | Action |
 |---|---|
-| Super+Space / Alt+Space | Omacast launcher |
+| Super+Space | Omarchy launcher |
+| Super+Alt+Space | Omarchy apps grid |
 | Super+E / Super+Shift+E | Files / Files in current directory |
-| Super+Ctrl+E | Omacast emoji |
-| Super+V / Super+Ctrl+V | Omacast clipboard |
-| Super+Ctrl+Shift+Space | Omacast themes |
-| Super+Ctrl+Space | Wallpaper picker through Omacast |
-| Super+Ctrl+H | Omacast hardware menu |
-| Super+Ctrl+C / O / S / R | Omacast capture / toggle / share / reminder menus |
-| Super+Escape | Omacast system menu |
+| Super+V | Omarchy clipboard history |
+| Super+Ctrl+E | Omarchy emoji picker |
+| Super+Ctrl+Space | Omarchy wallpaper picker |
+| Super+Ctrl+T | btop |
+| Super+Ctrl+W | Wi-Fi and network panel |
 | Pause (hold) | Superwhisper push-to-talk. Release to finish. |
 | Right Ctrl (tap) | Toggle Superwhisper recording |
-
-Personal actions in `bindings.lua` are authoritative; ask before overriding them. Super+E opens Files and Super+Shift+E opens Files in the current directory without also launching Email. Super+V is an explicitly approved exception: it opens Omacast clipboard history. Super+Ctrl+T remains btop. Audio, network, Bluetooth, display and power-profile controls retain their native panels. Wallpaper selection uses Omarchy's image picker through Omacast's Background action. Omacast's navigation submap enables its built-in Super+J/K, paste, and clear-search shortcuts.
-
-Original Omarchy interfaces are available through these fallback shortcuts. They call the installed stock shell directly, so its UI reflects installed Omarchy updates and works without the Omacast plugin. These shortcuts also work while Omacast is open.
-
-| Shortcut | Original Omarchy interface |
-|---|---|
-| Super+Alt+Space | Launcher |
-| Super+Shift+Alt+Space | Apps grid |
-| Super+Alt+E / V | Emoji / clipboard |
-| Super+Ctrl+Alt+Space | Wallpaper picker |
-| Super+Ctrl+Shift+Alt+Space | Themes |
-| Super+Ctrl+Alt+H / O / S | Hardware / toggles / share |
-| Super+Ctrl+Shift+Alt+C | Capture |
-| Super+Ctrl+Shift+Alt+R | Set reminder |
-| Super+Alt+Escape | System menu |
-
-Capture and reminder fallbacks include Shift to preserve Super+Ctrl+Alt+C (screenshot) and Super+Ctrl+Alt+R (show reminders). World clock remains on Super+Ctrl+Alt+E. The original audio, Bluetooth, network, display and power-profile panel keys are unchanged.
 
 **The installer is self-contained.** `omarchy-my-setup.py` embeds the theme, wallpapers, plugins, and maintenance sources. It does not require the original `~/Work`, a `custom-theme.tar.gz` file, or an existing wallpaper directory. Missing apps and editor extensions still need internet access.
 
@@ -131,4 +112,4 @@ git push -u origin main
 
 After later changes, build/test first, then commit and push again. A local folder or commit alone is not a cloud backup; the push must succeed.
 
-The generated installer is about 77 MiB because it includes the actual wallpaper/theme images. Both that ready-to-run file and the readable sources/assets are included in the backup. Authentication tokens, private keys, Wi-Fi credentials, application account databases, and projects are excluded. This restores setup preferences, not the entire operating system or personal files.
+The generated installer includes the actual wallpaper and theme images. Both that ready-to-run file and the readable sources/assets are included in the backup. Authentication tokens, private keys, Wi-Fi credentials, application account databases, and projects are excluded. This restores setup preferences, not the entire operating system or personal files.

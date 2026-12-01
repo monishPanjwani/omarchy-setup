@@ -142,9 +142,12 @@ def main():
             for name, value in [('settings', snapshot), ('login', json.loads(login.stdout)['enabled'])]:
                 assets[f'clearwave/{name}.json'] = ((json.dumps(value, indent=2) + '\n').encode(), 0o644)
 
-        add('omacast.lua', home / '.config/hypr/omacast.lua')
-        tree('omacast', home / '.config/omarchy/plugins/typecraft.omacast')
         add('shell.json', home / '.config/omarchy/shell.json')
+        data, mode = assets['shell.json']
+        shell = json.loads(data)
+        shell['plugins'] = [entry for entry in shell.get('plugins', [])
+                            if (entry.get('id') if isinstance(entry, dict) else entry) != 'typecraft.omacast']
+        assets['shell.json'] = ((json.dumps(shell, indent=2, ensure_ascii=False) + '\n').encode(), mode)
         add('volume', home / '.config/omarchy/scripts/volume-150')
         for name in [key for key in assets if key.startswith('hardware/etc/')]:
             add(name, '/' + name.removeprefix('hardware/'))
