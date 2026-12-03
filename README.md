@@ -41,11 +41,11 @@ If you have only the Python file, you can run it from any directory. It also rec
 The embedded payload contains the actual files, not links to the old installation:
 
 1. Writes the custom palette, shell styling, and VS Code theme descriptor to `~/.config/omarchy/themes/custom`.
-2. Restores the bundled wallpaper files into `~/data/wallpaper`.
+2. Restores the bundled wallpaper files into `~/data/wallpapers`.
 3. Creates `~/.config/omarchy/themes/custom/backgrounds` as a symlink to that wallpaper directory.
 4. Applies `custom` through Omarchy and selects the saved initial wallpaper.
 
-Existing destination wallpaper names that differ are backed up before replacement. Extra wallpapers already present are retained. New images added to `~/data/wallpaper` become available through the theme without copying them again.
+Existing destination wallpaper names that differ are backed up before replacement. Extra wallpapers already present are retained. New images added to `~/data/wallpapers` become available through the theme without copying them again.
 
 ## Folder contents
 

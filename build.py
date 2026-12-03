@@ -111,7 +111,7 @@ def main():
     if args.capture:
         for name in ['colors.toml', 'shell.toml', 'vscode.json']:
             add('theme/' + name, home / '.config/omarchy/themes/custom' / name)
-        walls = home / 'data/wallpaper'
+        walls = home / 'data/wallpapers'
         if walls.is_dir():
             for p in sorted(walls.iterdir()):
                 if p.is_file() and p.suffix.lower() in ['.png', '.jpg', '.jpeg', '.webp']:

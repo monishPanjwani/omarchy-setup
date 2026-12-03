@@ -240,7 +240,7 @@ class Installer:
     def install_files(self):
         theme = self.config / 'omarchy/themes/custom'
         self.replace_tree(theme, 'theme')
-        wallpapers = self.home / 'data/wallpaper'
+        wallpapers = self.home / 'data/wallpapers'
         if wallpapers.is_symlink():
             self.note('Using the existing wallpaper directory link: ' + str(wallpapers))
         wallpapers.mkdir(parents=True, exist_ok=True)
@@ -520,7 +520,7 @@ WantedBy=sleep.target
         for mime in ['text/html', 'x-scheme-handler/http', 'x-scheme-handler/https']:
             self.run(['xdg-mime', 'default', 'brave-origin.desktop', mime], optional=True)
         self.run(['omarchy', 'theme', 'set', 'custom'])
-        self.run(['omarchy', 'theme', 'bg', 'set', self.home / 'data/wallpaper/dark-abstract.png'])
+        self.run(['omarchy', 'theme', 'bg', 'set', self.home / 'data/wallpapers/dark-abstract.png'])
         self.run(['omarchy', 'restart', 'shell'])
         errors = self.run(['hyprctl', 'configerrors'], capture=True).stdout.strip()
         if errors:

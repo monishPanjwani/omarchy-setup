@@ -160,7 +160,7 @@ class SetupTests(unittest.TestCase):
             self.assertNotIn('o.bind("grave"', bindings)
             self.assertEqual((config / 'superwhisper/shortcuts.lua').read_text(), '-- previous dictation shortcuts\n')
             self.assertTrue((config / 'omarchy/themes/custom/backgrounds').is_symlink())
-            self.assertEqual((config / 'omarchy/themes/custom/backgrounds').resolve(), home / 'data/wallpaper')
+            self.assertEqual((config / 'omarchy/themes/custom/backgrounds').resolve(), home / 'data/wallpapers')
             self.assertNotIn('/home/monish', (config / 'hypr/bindings.lua').read_text())
             self.assertIn('"DP-9"', (config / 'hypr/bindings.lua').read_text())
             self.assertEqual((config / 'kitty/kitty.conf').read_text().strip(), 'font_size 9.0')
@@ -183,7 +183,7 @@ class SetupTests(unittest.TestCase):
             self.assertFalse((config / 'omarchy/plugins/mysetup.osd').exists())
             self.assertEqual((config / 'hypr/hyprland.lua').read_text(), '-- existing user config\nrequire("hypr.bindings")\n')
             self.assertEqual((config / 'superwhisper/shortcuts.lua').read_text(), '-- previous dictation shortcuts\n')
-            self.assertFalse((home / 'data/wallpaper/dark-abstract.png').exists())
+            self.assertFalse((home / 'data/wallpapers/dark-abstract.png').exists())
 
     def test_restore_superwhisper_shortcuts(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):

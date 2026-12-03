@@ -20,7 +20,7 @@ The installer also places the maintenance source/assets in `~/data/omarchy-setup
 What the default run installs
 -----------------------------
 
-- The custom Ayu Dark theme, its `#090b10` top-bar color, the captured current bar background mode/layout (including transparency), and all 12 personal wallpapers. The theme links to the destination user's `~/data/wallpaper`, so newly added images become available automatically. The initial wallpaper is `dark-abstract.png`.
+- The custom Ayu Dark theme, its `#090b10` top-bar color, the captured current bar background mode/layout (including transparency), and all 12 personal wallpapers. The theme links to the destination user's `~/data/wallpapers`, so newly added images become available automatically. The initial wallpaper is `dark-abstract.png`.
 - The Outpost theme and its bundled assets/wallpapers.
 - The personal bar layout, clock format, world-clock cities, weather, Tailscale widget, and microphone/dictation tray layout. Stock dock and idle preferences match the captured configuration.
 - Omarchy’s native launcher, apps grid, clipboard, and menus. The personal bindings assign Super+V to clipboard history, Super+E to Files, Super+Shift+E to Files in the current directory, and Super+Ctrl+T to btop.

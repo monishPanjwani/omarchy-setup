@@ -112,20 +112,20 @@
     "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
   },
   "maintenance/README.md": {
-    "bytes": 6228,
-    "sha256": "d2bd06f1c9d408dc49d63dc6f9c6444353bf9c73ceb020c0f114d7135d529f90"
+    "bytes": 6230,
+    "sha256": "cfa2bd0838e32f824c0af5d7a4b299065111393d13fe147fec960e50ab128626"
   },
   "maintenance/SETUP.md": {
-    "bytes": 10964,
-    "sha256": "989d81aebd2d8ed9e641ccfad8188fd16de1ef1b141d6b2bb561035740272e6f"
+    "bytes": 10965,
+    "sha256": "8ee40109e485b5a606d60fb5acf3e2d843b05e6ac584485f439ddf8dec7c2a0b"
   },
   "maintenance/build.py": {
-    "bytes": 11419,
-    "sha256": "68192c9ef9656063182bff0be426c0ef91ccc36cce4a1c463c48d2f42a3cadbc"
+    "bytes": 11420,
+    "sha256": "b3e3e07e4e593404f81bcc9cc2f1fb71826146d6125b18517cbd6065990b7bc1"
   },
   "maintenance/installer.py": {
-    "bytes": 34902,
-    "sha256": "724cb717048b4ff234b65a22f49dfc1456404d6251c732b69d8d05225e0e8cff"
+    "bytes": 34904,
+    "sha256": "c6bb7d275e0fffff7197b69a768e518f4f4784a380726b079968d7772cdd8eb2"
   },
   "maintenance/nvidia-migration.sh": {
     "bytes": 4250,
@@ -136,8 +136,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "maintenance/test_installer.py": {
-    "bytes": 22705,
-    "sha256": "8d73930e8b2088eb316aa3f134defdd9ab394e3304367ab1696723d46010a2ce"
+    "bytes": 22707,
+    "sha256": "87a0c239932bef3ca2a3663651bdb5ffb7bb2c02fdb5f57e64420d57e7c8aa42"
   },
   "nvidia-migration.sh": {
     "bytes": 4250,
