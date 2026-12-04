@@ -183,7 +183,7 @@ def main():
     for name in ['nvidia-migration.sh', 'nvidia-supported.json']:
         add(name, root / name)
     maintenance = ['installer.py', 'install.sh', 'build.py', 'test_installer.py', 'README.md', 'SETUP.md', '.gitignore',
-                   'nvidia-migration.sh', 'nvidia-supported.json']
+                   'nvidia-migration.sh', 'nvidia-supported.json', 'skills/omarchy-inventory/SKILL.md']
     for name in maintenance:
         add('maintenance/' + name, root / name)
     assets.pop('manifest.json', None)

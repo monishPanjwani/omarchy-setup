@@ -112,20 +112,20 @@
     "sha256": "9ad222cb8170dcb0971472e79647e2b754a512a43f388b7f543c2d7812d132f7"
   },
   "maintenance/.gitignore": {
-    "bytes": 61,
-    "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
+    "bytes": 130,
+    "sha256": "91e6554755aefda845372ea68836dcc541e276e66a13c92bf5dfb3774b8642e2"
   },
   "maintenance/README.md": {
-    "bytes": 8959,
-    "sha256": "cda2fb72f7df3e9b383aba1b8c5b509bf4c508acfdaf2c10fbe37e851507c31f"
+    "bytes": 3172,
+    "sha256": "d6d35af0e956808357f06284b3c9b436a959458c8ca12b32becf62654ceae6f3"
   },
   "maintenance/SETUP.md": {
     "bytes": 11208,
     "sha256": "4cffe3e902173dd22c904ac7c4c276828c2cab76185e4736367177b9ef5074e9"
   },
   "maintenance/build.py": {
-    "bytes": 11434,
-    "sha256": "d0b8f9504e8f1af7ae087c014599081b64064603daa51f335131b2409f6064fe"
+    "bytes": 11471,
+    "sha256": "da6cbafe22414ce165c4955b246f158bb6e862399625324cd1414aaddca84fe3"
   },
   "maintenance/install.sh": {
     "bytes": 1821,
@@ -142,6 +142,10 @@
   "maintenance/nvidia-supported.json": {
     "bytes": 22953,
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
+  },
+  "maintenance/skills/omarchy-inventory/SKILL.md": {
+    "bytes": 4349,
+    "sha256": "b9bd5aef37a99102d68b6c26cdef74e31167607f365126aa4e74e384b6af53ec"
   },
   "maintenance/test_installer.py": {
     "bytes": 24519,
