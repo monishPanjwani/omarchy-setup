@@ -1,4 +1,8 @@
 {
+  "apps.txt": {
+    "bytes": 357,
+    "sha256": "5e1d30ecd5360533c9595d4d2984923efc3d993bab10533bb3609a5cf6425093"
+  },
   "audio/Model.js": {
     "bytes": 10880,
     "sha256": "cac32aa2c2a2449223f64bfd935be360b4f61eb8112d4f62dc21270447eaee1b"
@@ -112,20 +116,24 @@
     "sha256": "bcea263d296ea622bd43b3e8dae38a84178a469332ae0bab1d0d83d69945e689"
   },
   "maintenance/README.md": {
-    "bytes": 6230,
-    "sha256": "cfa2bd0838e32f824c0af5d7a4b299065111393d13fe147fec960e50ab128626"
+    "bytes": 8959,
+    "sha256": "cda2fb72f7df3e9b383aba1b8c5b509bf4c508acfdaf2c10fbe37e851507c31f"
   },
   "maintenance/SETUP.md": {
-    "bytes": 10965,
-    "sha256": "8ee40109e485b5a606d60fb5acf3e2d843b05e6ac584485f439ddf8dec7c2a0b"
+    "bytes": 11208,
+    "sha256": "4cffe3e902173dd22c904ac7c4c276828c2cab76185e4736367177b9ef5074e9"
   },
   "maintenance/build.py": {
-    "bytes": 11420,
-    "sha256": "b3e3e07e4e593404f81bcc9cc2f1fb71826146d6125b18517cbd6065990b7bc1"
+    "bytes": 11434,
+    "sha256": "d0b8f9504e8f1af7ae087c014599081b64064603daa51f335131b2409f6064fe"
+  },
+  "maintenance/install.sh": {
+    "bytes": 1821,
+    "sha256": "df70484cf5fff5add79faac094e81b59f2605b050bfab70e260f03ceb8f09421"
   },
   "maintenance/installer.py": {
-    "bytes": 34904,
-    "sha256": "c6bb7d275e0fffff7197b69a768e518f4f4784a380726b079968d7772cdd8eb2"
+    "bytes": 39668,
+    "sha256": "41e7d06f1a870ca408f4e702a89a4b6edf96ad4b3ba5e5a48c39e9b062367bb7"
   },
   "maintenance/nvidia-migration.sh": {
     "bytes": 4250,
@@ -136,8 +144,8 @@
     "sha256": "4017b7fbe6aa35d1d3f4ef5a08be42a8b62466f46479f1ac16be500f493cd687"
   },
   "maintenance/test_installer.py": {
-    "bytes": 22707,
-    "sha256": "87a0c239932bef3ca2a3663651bdb5ffb7bb2c02fdb5f57e64420d57e7c8aa42"
+    "bytes": 24519,
+    "sha256": "52de2dad8aa1b5ad8d03f2121de68dc3bee13ce2b39ed2dcd3b612d21b04c871"
   },
   "nvidia-migration.sh": {
     "bytes": 4250,

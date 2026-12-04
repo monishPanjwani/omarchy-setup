@@ -18,9 +18,20 @@ import tempfile
 
 PAYLOAD_B64 = ''  # Replaced by build.py in the standalone distribution.
 PAYLOAD_SHA256 = ''
-APPS = ['brave-origin-bin', 'visual-studio-code-bin', 'intellij-idea-oss',
-        'tailscale', 'libpulse']
-TOOLS = ['node', 'gh', 'uv', 'codex', 'antigravity-cli', 'opencode', 'java']
+MODULES = {
+    'apps': ('Applications', 'Apps, mise tools, dictation, microphone and browser defaults'),
+    'desktop': ('Desktop', 'Themes, wallpapers, bar, shortcuts, audio and display preferences'),
+    'editor': ('Editor', 'VS Code settings, profiles and extensions'),
+    'dns': ('DNS', 'NetworkManager and systemd-resolved preferences'),
+    'hardware': ('Hardware', 'Matching ASUS, MediaTek and NVIDIA fixes'),
+    'maintenance': ('Maintenance', 'Editable snapshot, rebuild tools and Omarchy skill'),
+}
+APP_COMMANDS = {
+    'pacman': ['omarchy', 'pkg', 'add'],
+    'yay': ['yay', '-S', '--needed', '--aur'],
+    'mise': ['mise', 'install'],
+}
+SPECIAL_APPS = {('bundled', 'clearwave'), ('omarchy', 'superwhisper')}
 AUDIO_ID, OSD_ID = 'mysetup.audio', 'mysetup.osd'
 
 
@@ -36,6 +47,67 @@ def payload_files():
                 raise RuntimeError('Unexpected embedded archive member: ' + entry.name)
             result[str(name)] = (archive.extractfile(entry).read(), entry.mode & 0o777)
     return result
+
+
+def app_entries(manifest):
+    entries = []
+    for number, line in enumerate(manifest.splitlines(), 1):
+        fields = line.partition('#')[0].split()
+        if not fields:
+            continue
+        if len(fields) == 2:
+            source, name = fields
+            if (source, name) in SPECIAL_APPS or (
+                source in APP_COMMANDS and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+@:/-]*', name)
+            ):
+                entries.append((source, name))
+                continue
+        raise ValueError(f'apps.txt line {number}: expected a supported source and package or tool name.')
+    return list(dict.fromkeys(entries))
+
+
+def select_modules():
+    import curses
+
+    def picker(screen):
+        screen.keypad(True)
+        selected = set()
+        choices = [('all', 'All modules'), *[(key, label) for key, (label, _) in MODULES.items()]]
+        cursor = 0
+        while True:
+            screen.erase()
+            height, width = screen.getmaxyx()
+            lines = ['Omarchy setup', 'Up/Down to move, Space to toggle, Enter to continue, Esc to cancel', '']
+            for key, label in choices:
+                checked = len(selected) == len(MODULES) if key == 'all' else key in selected
+                detail = '  ' + MODULES[key][1] if key in MODULES else ''
+                lines.append(f'[{"x" if checked else " "}] {label}{detail}')
+            offset = max(0, cursor + 4 - height)
+            for row, line in enumerate(lines[offset:offset + height]):
+                style = curses.A_REVERSE if row + offset == cursor + 3 else curses.A_NORMAL
+                screen.addnstr(row, 0, line, max(0, width - 1), style)
+            key = screen.getch()
+            if key in (27, ord('q')):
+                return set()
+            if key == curses.KEY_UP:
+                cursor = (cursor - 1) % len(choices)
+            elif key == curses.KEY_DOWN:
+                cursor = (cursor + 1) % len(choices)
+            elif key == ord(' '):
+                choice = choices[cursor][0]
+                if choice == 'all':
+                    selected = set() if len(selected) == len(MODULES) else set(MODULES)
+                else:
+                    selected.symmetric_difference_update({choice})
+            elif key in (10, 13, curses.KEY_ENTER) and selected:
+                return selected
+
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        raise RuntimeError('The picker needs a terminal. Use --all or --modules for unattended runs.')
+    try:
+        return curses.wrapper(picker)
+    except curses.error as error:
+        raise RuntimeError('Cannot open the terminal picker. Use --all or --modules.') from error
 
 
 def managed_block(original, name, content):
@@ -93,6 +165,7 @@ def monitor_text(monitors):
 class Installer:
     def __init__(self, args, home=None, files=None):
         self.args = args
+        self.modules = set(getattr(args, 'modules', None) or MODULES)
         self.home = Path(home) if home else Path.home()
         self.config = self.home / '.config'
         self.files = payload_files() if files is None else files
@@ -178,7 +251,10 @@ class Installer:
         return self.files[name][0].decode()
 
     def preflight(self):
-        for command in ['omarchy', 'hyprctl', 'omarchy-shell', 'pacman']:
+        commands = ['omarchy', 'pacman']
+        if 'desktop' in self.modules:
+            commands += ['hyprctl', 'omarchy-shell']
+        for command in commands:
             if not shutil.which(command):
                 raise RuntimeError('Missing requirement: ' + command)
         omarchy_path = Path(os.environ.get('OMARCHY_PATH', '/usr/share/omarchy'))
@@ -187,6 +263,7 @@ class Installer:
         if not self.args.dry_run:
             if os.geteuid() == 0:
                 raise RuntimeError('Run as your desktop user, without sudo. Privileged steps request sudo themselves.')
+        if not self.args.dry_run and 'desktop' in self.modules:
             self.run(['omarchy-shell', 'shell', 'ping'], capture=True)
             result = self.run(['hyprctl', '-j', 'monitors', 'all'], capture=True)
             self.monitors = json.loads(result.stdout)
@@ -195,14 +272,27 @@ class Installer:
                 raise RuntimeError('Resolve existing Hyprland configuration errors before installing:\n' + errors)
             self.run(['omarchy', 'menu', 'keybindings', '--print'], capture=True)
 
-    def install_packages(self):
-        for pkg in APPS:
-            if subprocess.run(['pacman', '-Q', '--', pkg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-                continue
-            in_repo = subprocess.run(['pacman', '-Si', '--', pkg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-            self.run(['omarchy', 'pkg', 'add', pkg] if in_repo else ['omarchy', 'pkg', 'aur', 'add', pkg])
-        self.run(['sudo', 'systemctl', 'enable', '--now', 'tailscaled.service'])
-        if self.args.remove_unwanted:
+    def install_packages(self, entries):
+        if not self.args.skip_packages:
+            for source, name in entries:
+                if source in APP_COMMANDS:
+                    argv = APP_COMMANDS[source]
+                    self.run([*argv, name], optional=source == 'mise')
+            if ('bundled', 'clearwave') in entries:
+                self.install_clearwave()
+        if any((source, 'tailscale') in entries for source in ('pacman', 'yay')):
+            if not self.args.skip_packages:
+                self.run(['sudo', 'systemctl', 'enable', '--now', 'tailscaled.service'])
+            launcher = '[Desktop Entry]\nType=Application\nName=Tailscale\nExec=omarchy-launch-webapp "https://login.tailscale.com/admin/machines"\nIcon=tailscale\nTerminal=false\n'
+            self.write(self.home / '.local/share/applications/Tailscale.desktop', launcher)
+        if ('omarchy', 'superwhisper') in entries:
+            self.setup_superwhisper()
+        if any((source, 'brave-origin-bin') in entries for source in ('pacman', 'yay')):
+            self.backup(self.config / 'mimeapps.list')
+            self.run(['xdg-settings', 'set', 'default-web-browser', 'brave-origin.desktop'], optional=True)
+            for mime in ['text/html', 'x-scheme-handler/http', 'x-scheme-handler/https']:
+                self.run(['xdg-mime', 'default', 'brave-origin.desktop', mime], optional=True)
+        if self.args.remove_unwanted and not self.args.skip_packages:
             # No recursive dependency pruning: only the explicitly requested apps.
             for pkg in ['cliamp', 'moonlight-qt']:
                 if subprocess.run(['pacman', '-Q', pkg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
@@ -314,8 +404,6 @@ class Installer:
         state['disabledPlugins'] = sorted(disabled)
         state['cloneSourceRestores'] = list(dict.fromkeys(state.get('cloneSourceRestores', []) + [OSD_ID]))
         self.write(shell_path, json.dumps(state, indent=2) + '\n')
-        launcher = '[Desktop Entry]\nType=Application\nName=Tailscale\nExec=omarchy-launch-webapp "https://login.tailscale.com/admin/machines"\nIcon=tailscale\nTerminal=false\n'
-        self.write(self.home / '.local/share/applications/Tailscale.desktop', launcher)
 
     def setup_superwhisper(self):
         backend = self.config / 'omarchy/defaults/dictation'
@@ -338,26 +426,26 @@ class Installer:
             self.run(['superwhisper', 'shortcuts', 'set', key, saved[key] or 'none'], capture=True)
         self.run(['superwhisper', 'shortcuts', 'apply'], capture=True)
 
-    def setup_tools_and_editor(self):
+    def setup_java(self, version):
         # Preserve other tool declarations in the supported global config file.
         import tomllib
         mise_path = self.config / 'mise/config.toml'
         text = mise_path.read_text() if mise_path.exists() else ''
         match = re.search(r'(?ms)^\[tools\]\n(.*?)(?=^\[|\Z)', text)
+        declaration = 'java = ' + json.dumps(version)
         if match:
             section = match.group(0)
             if re.search(r'(?m)^java\s*=', section):
-                section = re.sub(r'(?m)^java\s*=.*$', 'java = "latest"', section)
+                section = re.sub(r'(?m)^java\s*=.*$', lambda _: declaration, section)
             else:
-                section += '\njava = "latest"\n'
+                section += '\n' + declaration + '\n'
             text = text[:match.start()] + section + text[match.end():]
         else:
-            text += '\n[tools]\njava = "latest"\n'
+            text += '\n[tools]\n' + declaration + '\n'
         tomllib.loads(text)  # Refuse invalid/duplicate TOML before writing.
         self.write(mise_path, text)
-        if not self.args.skip_packages:
-            for tool in TOOLS:
-                self.run(['mise', 'install', tool], optional=True)
+
+    def setup_editor(self):
         if self.args.skip_editor or not shutil.which('code'):
             self.note('Skipping VS Code configuration/extensions (--skip-editor or code unavailable).')
             return
@@ -516,9 +604,6 @@ WantedBy=sleep.target
             self.run(['hyprctl', 'reload'])
             self.run(['hyprctl', 'configerrors'], capture=True)
             raise RuntimeError('Hyprland rejected the new configuration; previous Hyprland files restored.\n' + errors)
-        self.run(['xdg-settings', 'set', 'default-web-browser', 'brave-origin.desktop'], optional=True)
-        for mime in ['text/html', 'x-scheme-handler/http', 'x-scheme-handler/https']:
-            self.run(['xdg-mime', 'default', 'brave-origin.desktop', mime], optional=True)
         self.run(['omarchy', 'theme', 'set', 'custom'])
         self.run(['omarchy', 'theme', 'bg', 'set', self.home / 'data/wallpapers/dark-abstract.png'])
         self.run(['omarchy', 'restart', 'shell'])
@@ -527,41 +612,56 @@ WantedBy=sleep.target
             raise RuntimeError('Configuration errors after applying the theme:\n' + errors)
 
     def execute(self):
+        modules = self.modules.copy()
+        for module in ('editor', 'dns', 'hardware'):
+            if getattr(self.args, 'skip_' + module):
+                modules.discard(module)
+        if not modules:
+            raise RuntimeError('No modules selected.')
         self.preflight()
-        self.note('Personal setup: Ayu theme + bundled wallpapers, bar, input, shortcuts, 150% audio, Outpost.')
-        toggle = json.loads(self.read('superwhisper-shortcuts.json'))['toggle']
-        self.note(f'Superwhisper: hold Pause to talk, release to stop. Recording toggle: {toggle or "disabled"}.')
-        if not self.args.skip_packages:
-            self.note('ClearWave: bundled x86_64 RNNoise build and saved microphone login preferences.')
-        self.note('Apps: ' + ', '.join(APPS) + '; mise tools: ' + ', '.join(TOOLS))
-        self.note('VS Code profiles: NodeJs, FrontEnd, Python, with curated settings and their extension lists.')
-        self.note('Hardware: automatic matching only. Proprietary NVIDIA 580 preference: ' + str(self.args.nvidia_580 and not self.args.skip_hardware and not self.args.skip_packages))
-        self.note('App removal: ' + str(self.args.remove_unwanted) + '; DNS configuration: ' + str(not self.args.skip_dns))
-        self.note('Accounts, private keys, Git identity, network credentials, and project data are not included.')
+        entries = app_entries(self.read('apps.txt')) if 'apps' in modules else []
+        self.note('Modules: ' + ', '.join(MODULES[key][0] for key in MODULES if key in modules))
+        if 'apps' in modules:
+            self.note('App sources: ' + ', '.join(f'{source} {name}' for source, name in entries))
+            if self.args.skip_packages:
+                self.note('Package downloads disabled.')
+        if 'hardware' in modules:
+            self.note('Hardware fixes require matching devices. NVIDIA 580 preference: '
+                      + str(self.args.nvidia_580 and not self.args.skip_packages))
         if self.args.dry_run:
             self.note('Dry run: no configuration, package, service, or session changes were made.')
             return 0
+        if not self.args.skip_packages:
+            for command in {APP_COMMANDS[source][0] for source, _ in entries if source in APP_COMMANDS}:
+                if not shutil.which(command):
+                    raise RuntimeError('Missing requirement: ' + command)
         self.backup_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
-        (self.backup_dir / 'packages-before.txt').write_text(subprocess.check_output(['pacman', '-Q'], text=True))
-        # Snapshot preferences affected indirectly by theme/application commands, too.
-        for rel in ['mimeapps.list', 'Code/User/settings.json', 'omarchy/shell.json', 'omarchy/shell.toml',
-                    'foot/foot.ini', 'alacritty/alacritty.toml', 'ghostty/config', 'kitty/kitty.conf']:
-            self.backup(self.config / rel)
-        for rel in ['theme', 'theme.name', 'background']:
-            self.backup(self.home / '.local/state/omarchy/current' / rel)
+        if modules & {'apps', 'hardware'}:
+            (self.backup_dir / 'packages-before.txt').write_text(subprocess.check_output(['pacman', '-Q'], text=True))
         try:
-            if not self.args.skip_packages:
-                self.install_packages()
-                self.install_clearwave()
-            self.install_files()
-            self.setup_superwhisper()
-            self.install_maintenance_files()
-            self.setup_tools_and_editor()
-            if not self.args.skip_dns:
+            if 'apps' in modules:
+                for source, name in entries:
+                    if source == 'mise' and name.startswith('java@'):
+                        self.setup_java(name.removeprefix('java@'))
+                self.install_packages(entries)
+            if 'desktop' in modules:
+                # Theme activation can update these preferences indirectly.
+                for rel in ['Code/User/settings.json', 'omarchy/shell.json', 'omarchy/shell.toml',
+                            'foot/foot.ini', 'alacritty/alacritty.toml', 'ghostty/config', 'kitty/kitty.conf']:
+                    self.backup(self.config / rel)
+                for rel in ['theme', 'theme.name', 'background']:
+                    self.backup(self.home / '.local/state/omarchy/current' / rel)
+                self.install_files()
+            if 'editor' in modules:
+                self.setup_editor()
+            if 'dns' in modules:
                 self.dns()
-            if not self.args.skip_hardware:
+            if 'hardware' in modules:
                 self.hardware()
-            self.apply()
+            if 'desktop' in modules:
+                self.apply()
+            if 'maintenance' in modules:
+                self.install_maintenance_files()
         finally:
             self.checkpoint()
             (self.backup_dir / 'install.log').write_text('\n'.join(self.log) + '\n')
@@ -569,7 +669,7 @@ WantedBy=sleep.target
         if self.failures:
             self.note('Setup applied, but these commands need attention:\n' + '\n'.join(self.failures))
             return 1
-        self.note('Setup complete. Sign into your apps and Tailscale separately. Hardware changes may require a reboot.')
+        self.note('Setup complete.')
         return 0
 
 
@@ -595,6 +695,11 @@ def main():
     parser.add_argument('--nvidia-580', dest='nvidia_580', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--extract', type=Path, help='Extract embedded files for inspection, without installing.')
     parser.add_argument('--restore', type=Path, help='Restore backed-up files; packages, services and application accounts are not rolled back.')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--menu', action='store_true', help='Open the interactive module picker.')
+    selection.add_argument('--all', action='store_true', help='Apply all modules.')
+    selection.add_argument('--modules', nargs='+', choices=MODULES, help='Apply only the named modules.')
+    parser.add_argument('--apps-file', type=Path, help='Use a custom application manifest.')
     args = parser.parse_args()
     try:
         if args.extract:
@@ -615,7 +720,15 @@ def main():
             print('Files restored. Packages, enabled services, mise downloads, and extension installs are not rolled back.')
             print('Reload Hyprland and restart the Omarchy shell after reviewing restored settings.')
             return 0
-        return Installer(args).execute()
+        if args.menu:
+            args.modules = select_modules()
+            if not args.modules:
+                print('Setup cancelled.')
+                return 0
+        setup = Installer(args)
+        if args.apps_file and 'apps' in setup.modules:
+            setup.files['apps.txt'] = (args.apps_file.read_bytes(), 0o644)
+        return setup.execute()
     except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as error:
         print('ERROR:', error, file=sys.stderr)
         return 1

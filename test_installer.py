@@ -137,7 +137,7 @@ class SetupTests(unittest.TestCase):
             obj = m.Installer(options(), home, self.files)
             obj.monitors = [{'name': 'eDP-9'}, {'name': 'DP-9'}]
             obj.install_files()
-            obj.setup_tools_and_editor()
+            obj.setup_java("latest")
             state = json.loads((config / 'omarchy/shell.json').read_text())
             self.assertEqual(state['someOtherSetting'], 42)
             self.assertEqual(state['bar']['background'], json.loads(self.files['shell.json'][0])['bar']['background'])
@@ -172,7 +172,7 @@ class SetupTests(unittest.TestCase):
             second = m.Installer(options(), home, self.files)
             second.monitors = obj.monitors
             second.install_files()
-            second.setup_tools_and_editor()
+            second.setup_java("latest")
             for f, contents in before.items():
                 self.assertEqual(contents, (config / f).read_bytes(), f)
             # Restore the first run, including removal of newly-created assets.
@@ -213,7 +213,7 @@ class SetupTests(unittest.TestCase):
                 {'name': 'NodeJs', 'location': 'new-node'}, {'name': 'Python', 'location': 'new-python'}]}))
             obj = m.Installer(options(skip_editor=False), home, self.files)
             with patch.object(m.shutil, 'which', return_value='/usr/bin/code'), patch.object(obj, 'run') as run:
-                obj.setup_tools_and_editor()
+                obj.setup_editor()
             result = settings.read_text()
             self.assertIn('// retain my comment', result)
             self.assertIn('"editor.wordWrap": "on"', result)
@@ -255,7 +255,8 @@ class SetupTests(unittest.TestCase):
 
     def test_app_list_and_captured_top_bar(self):
         import tomllib
-        self.assertNotIn('python-secretstorage', m.APPS)
+        entries = m.app_entries(self.files['apps.txt'][0].decode())
+        self.assertNotIn('python-secretstorage', [name for _, name in entries])
         bar = tomllib.loads(self.files['theme/shell.toml'][0].decode())['bar']
         self.assertEqual(bar['background'], '#090b10')
         self.assertEqual(bar['background-alpha'], 1.0)
@@ -358,6 +359,36 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(generated.read_bytes()).hexdigest(),
                              hashlib.sha256((ROOT / 'omarchy-my-setup.py').read_bytes()).hexdigest())
             self.assertFalse(any(p.is_symlink() for p in checkout.rglob('*')))
+
+    def test_manifest_routes_named_installs(self):
+        entries = m.app_entries('# comment\npacman tailscale # repo\nyay sample-bin\nmise node@22\nmise node@22\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            obj = m.Installer(options(skip_packages=False), Path(tmp), self.files)
+            with patch.object(obj, 'run') as run:
+                obj.install_packages(entries)
+            self.assertEqual([call.args[0] for call in run.call_args_list], [
+                ['omarchy', 'pkg', 'add', 'tailscale'],
+                ['yay', '-S', '--needed', '--aur', 'sample-bin'],
+                ['mise', 'install', 'node@22'],
+                ['sudo', 'systemctl', 'enable', '--now', 'tailscaled.service'],
+            ])
+        for line in ('yay --help', 'shell arbitrary', 'pacman two packages'):
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                m.app_entries(line)
+
+    def test_editor_only_does_not_apply_other_modules(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            home = Path(tmp)
+            obj = m.Installer(options(modules=['editor'], skip_editor=False), home, self.files)
+            with patch.object(obj, 'preflight'), patch.object(obj, 'setup_editor') as editor, \
+                    patch.object(obj, 'run') as run, patch.object(m.subprocess, 'check_output') as packages:
+                self.assertEqual(obj.execute(), 0)
+            editor.assert_called_once()
+            run.assert_not_called()
+            packages.assert_not_called()
+            self.assertEqual(obj.saved, {})
+            self.assertFalse((home / '.config').exists())
+            self.assertFalse((home / 'data').exists())
 
     def test_dry_run_does_not_write_or_run_mutations(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):

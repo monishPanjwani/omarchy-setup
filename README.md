@@ -21,20 +21,59 @@ The setup uses Omarchy’s built-in launcher, clipboard, emoji picker, and syste
 
 The x86_64 bundle also installs ClearWave with RNNoise and the microphone login fix. A fresh profile restores the saved Natural preset, mic monitoring, and processed microphone at graphical login. On other hardware, select the intended mic and headphones in ClearWave.
 
-## Restore on a fresh Omarchy install
+## Install on Omarchy
 
-Copy this repository to `~/data/omarchy-setup`, then run as your normal desktop user:
+Run in a terminal as your normal desktop user on Omarchy's Lua/Quickshell edition:
 
-```bash
-cd ~/data/omarchy-setup
-sha256sum -c SHA256SUMS
-python3 omarchy-my-setup.py --dry-run
-python3 omarchy-my-setup.py
+```sh
+curl -fsSL https://raw.githubusercontent.com/monishPanjwani/omarchy-setup/main/install.sh | sh
 ```
 
-This targets the Omarchy 4.5 Lua/Quickshell layout. It requests sudo where needed, saves file backups, and leaves account logins separate. Hardware changes are restricted to matching devices; proprietary NVIDIA 580xx is preferred only on recognized compatible GPUs. See [SETUP.md](SETUP.md) for all components, options, and recovery details.
+The picker starts with everything unchecked. Use **Up/Down** and **Space** to select modules, or toggle **All modules** and uncheck the ones you want to skip. **Enter** applies your selection and **Esc** cancels.
 
-If you have only the Python file, you can run it from any directory. It also recreates the maintenance sources and saved assets under `~/data/omarchy-setup` for later use.
+| Module | What it applies |
+|---|---|
+| Applications | Packages, mise tools, browser default, ClearWave, Superwhisper, and Tailscale setup |
+| Desktop | Themes, wallpapers, bar and plugins, keyboard shortcuts, audio controls, and display preferences |
+| Editor | VS Code settings, profiles, and extensions. Select Applications too if VS Code needs to be installed. |
+| DNS | NetworkManager and systemd-resolved preferences |
+| Hardware | Device-matched ASUS, MediaTek, and NVIDIA changes |
+| Maintenance | Editable snapshot, rebuild tools, and the Omarchy skill under your home directory |
+
+From a checkout, run `sh install.sh` for the same picker. For a scripted install or a preview, pass options directly:
+
+```sh
+sh install.sh --dry-run --all
+sh install.sh --modules apps desktop
+sh install.sh --all
+```
+
+The standalone Python installer accepts the same options, plus `--menu` to open the picker. Running it without arguments still applies all modules. See [SETUP.md](SETUP.md) for compatibility, backups, and recovery.
+
+## Make your own setup
+
+1. Fork the repository. Edit [assets/apps.txt](assets/apps.txt) to add or remove apps. Use one source and name per line. Blank lines and comments starting with `#` are allowed.
+
+   | Source | Example | Installer command |
+   |---|---|---|
+   | `pacman` | `pacman tailscale` | `omarchy pkg add tailscale` |
+   | `yay` | `yay your-aur-package` | `yay -S --needed --aur your-aur-package` |
+   | `mise` | `mise node@22` | `mise install node@22` |
+   | `bundled` | `bundled clearwave` | Installs the included ClearWave build |
+   | `omarchy` | `omarchy superwhisper` | Runs the Omarchy dictation setup |
+
+   For a one-off override, use `sh install.sh --modules apps --apps-file ./my-apps.txt`. Use explicit mise versions when you need consistent tool versions across machines. Repository and AUR package versions follow the configured repositories.
+
+2. For your dotfiles, replace the saved files under `assets/` or run `python3 build.py --capture` from your configured Omarchy machine. Capture uses a curated list of paths. Review the diff before sharing it, particularly if you add paths or apply a snapshot with different preferences.
+3. Run `python3 build.py` after editing saved assets, then run `python3 test_installer.py`. Commit and push the edited sources, the regenerated installer, and both manifests together.
+4. Set `base_url` in `install.sh` to your fork before rebuilding if you want your own plain `curl | sh` command. You can also pass your fork or an immutable revision explicitly:
+
+   ```sh
+   source_url=https://raw.githubusercontent.com/YOUR_USER/omarchy-setup/YOUR_BRANCH_OR_COMMIT
+   curl -fsSL "$source_url/install.sh" | sh -s -- --source "$source_url"
+   ```
+
+The bootstrap compares the downloaded installer with the checksum from the same revision. Use a trusted repository and pin the revision for repeatable downloads.
 
 ## How the custom theme is restored
 
@@ -52,10 +91,12 @@ Existing destination wallpaper names that differ are backed up before replacemen
 ```text
 omarchy-setup/
 ├── omarchy-my-setup.py       # Real, standalone installer; ready to run
+├── install.sh               # One-command bootstrap and module picker entry point
 ├── installer.py             # Readable installer source, without embedded data
 ├── build.py                 # Offline build; --capture refreshes allowlisted live assets
 ├── test_installer.py        # Tests using temporary homes and mocked system commands
 ├── assets/
+│   ├── apps.txt             # Package names and install sources
 │   ├── theme/               # Custom palette, shell styling, VS Code descriptor
 │   ├── wallpapers/          # Real wallpaper files
 │   ├── outpost/             # Additional theme and its assets/license
@@ -89,7 +130,7 @@ python3 test_installer.py
 python3 omarchy-my-setup.py --dry-run
 ```
 
-`--capture` reads only the selected configuration categories; it does not copy the whole home directory. Changes to app lists or new system settings may require editing `installer.py` and the capture rules. The personal omarchy skill asks whether future persistent system changes should be captured here.
+`--capture` reads only the selected configuration categories; it does not copy the whole home directory. Edit `assets/apps.txt` for app choices. New kinds of system settings may require editing the capture and install rules. The personal omarchy skill asks whether future persistent system changes should be captured here.
 
 To rebuild an existing GitHub snapshot without reading the current machine's configuration:
 

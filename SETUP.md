@@ -1,7 +1,7 @@
 Personal Omarchy setup
 ======================
 
-The distributable is the real file `~/data/omarchy-setup/omarchy-my-setup.py`. Legacy paths `~/data/omarchy-my-setup.py` and `~/Work/omarchy-my-setup.py` are symlinks to it. All sources and captured assets live in the same repository folder. Copy that one file to the target machine. It contains the installer and all bundled theme, wallpaper, and plugin files. You do not need this source directory on the destination.
+The distributable is the real file `~/data/omarchy-setup/omarchy-my-setup.py`. Legacy paths `~/data/omarchy-my-setup.py` and `~/Work/omarchy-my-setup.py` are symlinks to it. All sources and captured assets live in the same repository folder. Use the one-command bootstrap in [README.md](README.md), or copy that standalone file to the target machine. It contains the installer and all bundled theme, wallpaper, and plugin files. You do not need this source directory on the destination.
 
 Run from a terminal in your normal Omarchy desktop session, **without putting sudo in front**:
 
@@ -15,7 +15,7 @@ Adjust the path if the file is elsewhere. The installer requests sudo for packag
 Future changes
 --------------
 
-The installer also places the maintenance source/assets in `~/data/omarchy-setup`, with `~/Work/omarchy-personal-setup` as a directory symlink and the real standalone file in `~/data/omarchy-setup/omarchy-my-setup.py` with a symlink at `~/Work/omarchy-my-setup.py`, and a user-owned omarchy skill in `~/.codex/skills/omarchy`. This avoids editing a packaged skill symlink. The skill asks whether to capture subsequent verified persistent system changes, from appearance to drivers. On approval, update the source/capture rules, rebuild, test, and refresh the checksum. It does not add secrets or account databases.
+The Maintenance module places the maintenance source/assets in `~/data/omarchy-setup`, with `~/Work/omarchy-personal-setup` as a directory symlink and the real standalone file in `~/data/omarchy-setup/omarchy-my-setup.py` with a symlink at `~/Work/omarchy-my-setup.py`, and a user-owned omarchy skill in `~/.codex/skills/omarchy`. This avoids editing a packaged skill symlink. The skill asks whether to capture subsequent verified persistent system changes, from appearance to drivers. On approval, update the source/capture rules, rebuild, test, and refresh the checksum. It does not add secrets or account databases.
 
 What the default run installs
 -----------------------------
@@ -62,6 +62,12 @@ Useful options
 --------------
 
 ```bash
+# Open the module picker:
+python3 omarchy-my-setup.py --menu
+
+# Review selected modules before applying them:
+python3 omarchy-my-setup.py --dry-run --modules apps desktop
+
 # Config-only run; uses apps already on the target:
 python3 omarchy-my-setup.py --skip-packages --skip-editor --skip-hardware --skip-dns
 

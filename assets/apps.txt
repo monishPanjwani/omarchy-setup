@@ -1,0 +1,16 @@
+# One source and package or tool per line. See README.md for supported sources.
+pacman brave-origin-bin
+pacman visual-studio-code-bin
+pacman intellij-idea-oss
+pacman tailscale
+pacman libpulse
+mise node
+mise gh
+mise uv
+mise codex
+mise antigravity-cli
+mise opencode
+mise java@latest
+bundled clearwave
+omarchy superwhisper
+# Example: yay package-name-from-aur
